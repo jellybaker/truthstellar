@@ -78,7 +78,7 @@ export function mountDarkHero(
         />
       </div>
 
-      <div class="hero-parallax-layer hero-earth" data-parallax-speed="0.06" aria-hidden="true">
+      <div class="hero-parallax-layer hero-earth" data-parallax-speed="0.16" aria-hidden="true">
         <div class="hero-earth-inner">
           <img class="hero-earth-img" data-dark-cutout="earthDark" data-testid="earth-dark" alt="" decoding="async" />
         </div>
@@ -87,7 +87,7 @@ export function mountDarkHero(
       ${buildBackCloudsHtml()}
 
       <div class="hero-dark-stage">
-        <div class="hero-dark-layer">
+        <div class="hero-dark-layer hero-parallax-layer" data-parallax-speed="0.16">
           <img
             class="hero-dark-img"
             src="${CONFIG.assets.characters.milenaDark}"
@@ -96,7 +96,7 @@ export function mountDarkHero(
             decoding="async"
           />
         </div>
-        <div class="hero-dark-layer">
+        <div class="hero-dark-layer hero-parallax-layer" data-parallax-speed="0.16">
           <img
             class="hero-dark-img"
             src="${CONFIG.assets.characters.andrejLight}"
@@ -105,7 +105,7 @@ export function mountDarkHero(
             decoding="async"
           />
         </div>
-        <div class="hero-dark-layer">
+        <div class="hero-dark-layer hero-parallax-layer" data-parallax-speed="0.16">
           <img
             class="hero-dark-img hero-dark-img--cutout"
             data-dark-cutout="stellaDark"

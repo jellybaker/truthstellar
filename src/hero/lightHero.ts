@@ -60,7 +60,7 @@ export function mountLightHero(
 
       <canvas class="hero-fog-canvas" aria-hidden="true"></canvas>
 
-      <div class="hero-parallax-layer hero-earth" data-parallax-speed="0.06" aria-hidden="true">
+      <div class="hero-parallax-layer hero-earth" data-parallax-speed="0.16" aria-hidden="true">
         <div class="hero-earth-inner">
           <img class="hero-earth-img" data-cutout="earthLight" data-testid="earth-light" alt="" decoding="async" />
         </div>
@@ -90,7 +90,7 @@ export function mountLightHero(
             decoding="async"
           />
         </div>
-        <div class="hero-stage-layer" data-parallax-speed="0.18">
+        <div class="hero-stage-layer" data-parallax-speed="0.16">
           <img
             class="hero-stage-img"
             src="${CONFIG.assets.characters.andrejLight}"
@@ -98,7 +98,7 @@ export function mountLightHero(
             decoding="async"
           />
         </div>
-        <div class="hero-stage-layer" data-parallax-speed="0.22">
+        <div class="hero-stage-layer" data-parallax-speed="0.16">
           <img
             class="hero-stage-img hero-stage-img--cutout"
             data-cutout="stellaLight"
@@ -106,7 +106,7 @@ export function mountLightHero(
             decoding="async"
           />
         </div>
-        <div class="hero-stage-layer" data-parallax-speed="0.26">
+        <div class="hero-stage-layer" data-parallax-speed="0.22">
           <div class="hero-balloon-bob">
             <img
               class="hero-stage-img hero-stage-img--cutout"
