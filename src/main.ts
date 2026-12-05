@@ -65,10 +65,10 @@ function mountApp(root: HTMLElement): void {
   }
 
   // Pre-warm dark-world cutouts after initial light-world frame settles.
-  if ('requestIdleCallback' in window) {
+  if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(() => preloadDarkHeroAssets());
   } else {
-    window.setTimeout(preloadDarkHeroAssets, 400);
+    globalThis.setTimeout(preloadDarkHeroAssets, 400);
   }
 
   const syncState = (state: WorldState): void => {
@@ -89,6 +89,9 @@ function mountApp(root: HTMLElement): void {
       }
       if (darkHeroMount && !darkHeroHandle) {
         darkHeroHandle = mountDarkHero(darkHeroMount);
+        if (window.scrollY > 0) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
       }
     }
   };

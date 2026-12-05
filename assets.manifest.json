@@ -2,9 +2,9 @@
   "generatedFrom": "ASSETS.md + /public/assets inspection + owner decisions",
   "basePath": "/assets/",
   "summary": {
-    "ready": 30,
+    "ready": 32,
     "decisionRequired": 1,
-    "missing": 2,
+    "missing": 0,
     "notPlanned": 1
   },
   "assets": {
@@ -342,22 +342,25 @@
       {
         "id": "letter",
         "expectedPath": "narrative/letter.txt",
-        "actualPath": null,
-        "exists": false,
+        "actualPath": "narrative/letter.txt",
+        "exists": true,
         "world": "dark",
         "milestone": "M5",
-        "status": "MISSING",
-        "notes": "Verbatim letter, Andrej to Milena. Owner will provide later. Blocks M5."
+        "status": "READY",
+        "bytes": 2054,
+        "notes": "Verbatim letter, Andrej to Milena. Provided on disk."
       },
       {
         "id": "son-drawing",
         "expectedPath": "narrative/son-drawing.webp",
-        "actualPath": null,
-        "exists": false,
+        "actualPath": "narrative/son-drawing.webp",
+        "exists": true,
         "world": "dark",
         "milestone": "M5",
-        "status": "MISSING",
-        "notes": "Hand-drawn picture by Andrej's son. Owner will provide later. Blocks M5."
+        "status": "READY",
+        "bytes": 189314,
+        "dimensions": { "width": 1509, "height": 1042 },
+        "notes": "Hand-drawn picture by Andrej's son. Provided on disk."
       },
       {
         "id": "paper-a4",

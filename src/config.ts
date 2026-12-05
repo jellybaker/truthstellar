@@ -61,7 +61,7 @@ export const CONFIG: SiteConfig = {
     border: '#333333',
   },
   comicsCount: 10,
-  arcweaveUrl: null,
+  arcweaveUrl: 'https://arcweave.com/app/project/YR6RDLQmlV/play',
   assets: {
     galaxyLight: '/assets/bg/galaxy-light.webp',
     wordmark: '/assets/brand/truthstellar-word.webp',
