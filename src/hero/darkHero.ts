@@ -1,5 +1,11 @@
 import { CONFIG } from '../config.ts';
 import { getTransparentCutoutUrl } from '../utils/cutout.ts';
+import {
+  buildBackCloudsHtml,
+  buildForegroundCloudHtml,
+  hydrateHeroClouds,
+} from './cloudLayers.ts';
+import { mountHeroParallax, type ParallaxHandle } from './parallax.ts';
 
 export interface DarkHeroHandle {
   destroy: () => void;
@@ -8,12 +14,13 @@ export interface DarkHeroHandle {
 function hydrateDarkCutout(
   img: HTMLImageElement | null,
   src: string,
+  options: Parameters<typeof getTransparentCutoutUrl>[1],
   isDestroyed: () => boolean,
 ): void {
   if (!img) {
     return;
   }
-  void getTransparentCutoutUrl(src, { mode: 'white' }).then((url) => {
+  void getTransparentCutoutUrl(src, options).then((url) => {
     if (isDestroyed()) {
       return;
     }
@@ -23,25 +30,38 @@ function hydrateDarkCutout(
 }
 
 /**
- * Pre-warms dark-world cutouts in the background while in the light world
- * so the balloon -> missile and character swap happen instantaneously on click.
+ * Pre-warms dark-world assets in the background while in the light world
+ * so the balloon -> missile and scene swap happen instantaneously on click.
  */
 export function preloadDarkHeroAssets(): void {
   void getTransparentCutoutUrl(CONFIG.assets.characters.stellaDark, { mode: 'white' });
   void getTransparentCutoutUrl(CONFIG.assets.props.missile, { mode: 'white' });
-  const milenaPreload = new Image();
-  milenaPreload.decoding = 'async';
-  milenaPreload.src = CONFIG.assets.characters.milenaDark;
+  void getTransparentCutoutUrl(CONFIG.assets.earthDark, {
+    mode: 'white',
+    threshold: 245,
+    topEdgeOnly: true,
+    maxChroma: 18,
+  });
+
+  for (const src of [CONFIG.assets.galaxyDark, CONFIG.assets.characters.milenaDark]) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+  }
 }
 
 /**
  * Mounts the Midnight Void hero:
- * - Strictly monochrome (#000, #fff, greys; zero hue)
- * - Swaps Stella and Milena to their dark cutouts while keeping Andrej's cutout
- * - Morphs the balloon into the missile and locks it stationary in the sky
+ * - galaxy-dark backdrop + monochrome earth-bg horizon + drifting clouds
+ * - Milena dark, Stella dark, and Andrej standing together
+ * - Locked stationary missile that returns to the light world when clicked twice
  */
-export function mountDarkHero(container: HTMLElement): DarkHeroHandle {
+export function mountDarkHero(
+  container: HTMLElement,
+  onReturnToLight: () => void,
+): DarkHeroHandle {
   let destroyed = false;
+  let missileClicks = 0;
 
   container.innerHTML = `
     <section
@@ -49,6 +69,23 @@ export function mountDarkHero(container: HTMLElement): DarkHeroHandle {
       data-testid="dark-hero"
       aria-label="TruthStellar Midnight Void"
     >
+      <div class="hero-dark-galaxy-wrap" aria-hidden="true">
+        <img
+          class="hero-dark-galaxy-img"
+          src="${CONFIG.assets.galaxyDark}"
+          alt=""
+          decoding="async"
+        />
+      </div>
+
+      <div class="hero-parallax-layer hero-earth" data-parallax-speed="0.06" aria-hidden="true">
+        <div class="hero-earth-inner">
+          <img class="hero-earth-img" data-dark-cutout="earthDark" data-testid="earth-dark" alt="" decoding="async" />
+        </div>
+      </div>
+
+      ${buildBackCloudsHtml()}
+
       <div class="hero-dark-stage">
         <div class="hero-dark-layer">
           <img
@@ -85,25 +122,62 @@ export function mountDarkHero(container: HTMLElement): DarkHeroHandle {
             alt="Missile locked in the sky"
             decoding="async"
           />
+          <button
+            type="button"
+            class="hero-missile-hit"
+            data-testid="missile-trigger"
+            aria-label="Click the missile twice to return to the light world"
+          ></button>
         </div>
       </div>
+
+      ${buildForegroundCloudHtml()}
     </section>
   `;
 
+  const heroEl = container.querySelector<HTMLElement>('.hero-dark');
+  const missileBtn = container.querySelector<HTMLButtonElement>('[data-testid="missile-trigger"]');
+
+  hydrateDarkCutout(
+    container.querySelector('[data-dark-cutout="earthDark"]'),
+    CONFIG.assets.earthDark,
+    { mode: 'white', threshold: 245, topEdgeOnly: true, maxChroma: 18 },
+    () => destroyed,
+  );
   hydrateDarkCutout(
     container.querySelector('[data-dark-cutout="stellaDark"]'),
     CONFIG.assets.characters.stellaDark,
+    { mode: 'white' },
     () => destroyed,
   );
   hydrateDarkCutout(
     container.querySelector('[data-dark-cutout="missile"]'),
     CONFIG.assets.props.missile,
+    { mode: 'white' },
     () => destroyed,
   );
+  hydrateHeroClouds(container, () => destroyed);
+
+  const parallaxHandle: ParallaxHandle | null =
+    heroEl ? mountHeroParallax(heroEl) : null;
+
+  const handleMissileClick = (): void => {
+    missileClicks += 1;
+    if (missileBtn) {
+      missileBtn.dataset.missileClicks = String(missileClicks);
+    }
+    if (missileClicks >= 2) {
+      missileClicks = 0;
+      onReturnToLight();
+    }
+  };
+  missileBtn?.addEventListener('click', handleMissileClick);
 
   return {
     destroy: () => {
       destroyed = true;
+      missileBtn?.removeEventListener('click', handleMissileClick);
+      parallaxHandle?.destroy();
       container.innerHTML = '';
     },
   };

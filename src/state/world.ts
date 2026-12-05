@@ -10,13 +10,14 @@ export type WorldListener = (state: WorldState) => void;
 export interface WorldStateMachine {
   getState: () => WorldState;
   trigger: () => boolean;
+  revert: () => boolean;
   subscribe: (listener: WorldListener) => () => void;
   bindRoot: (root?: HTMLElement) => () => void;
 }
 
 /**
- * Creates a deterministic two-state world machine ('light' -> 'dark').
- * Once triggered, the world stays locked in 'dark' permanently.
+ * Creates a deterministic two-state world machine ('light' <-> 'dark').
+ * Clicking the balloon triggers 'light' -> 'dark'; clicking the missile twice reverts 'dark' -> 'light'.
  */
 export function createWorldStateMachine(
   initialWorld: World = CONFIG.initialWorld,
@@ -37,10 +38,19 @@ export function createWorldStateMachine(
   const getState = (): WorldState => state;
 
   const trigger = (): boolean => {
-    if (state.triggered) {
+    if (state.world === 'dark') {
       return false;
     }
     state = { world: 'dark', triggered: true };
+    notify();
+    return true;
+  };
+
+  const revert = (): boolean => {
+    if (state.world === 'light') {
+      return false;
+    }
+    state = { world: 'light', triggered: false };
     notify();
     return true;
   };
@@ -63,6 +73,7 @@ export function createWorldStateMachine(
   return {
     getState,
     trigger,
+    revert,
     subscribe,
     bindRoot,
   };

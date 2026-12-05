@@ -44,16 +44,6 @@ function mountApp(root: HTMLElement): void {
   let darkHeroHandle: DarkHeroHandle | null = null;
   let darkNarrativeHandle: DarkNarrativeHandle | null = null;
 
-  if (heroMount) {
-    heroHandle = mountLightHero(heroMount, () => {
-      worldMachine.trigger();
-    });
-  }
-
-  if (hubMount) {
-    hubHandle = mountLightHub(hubMount);
-  }
-
   // Pre-warm dark-world cutouts after initial light-world frame settles.
   if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(() => preloadDarkHeroAssets());
@@ -62,7 +52,7 @@ function mountApp(root: HTMLElement): void {
   }
 
   const syncState = (state: WorldState): void => {
-    if (state.triggered) {
+    if (state.world === 'dark') {
       if (heroHandle) {
         heroHandle.destroy();
         heroHandle = null;
@@ -75,14 +65,34 @@ function mountApp(root: HTMLElement): void {
         hubHandle = null;
       }
       if (darkHeroMount && !darkHeroHandle) {
-        darkHeroHandle = mountDarkHero(darkHeroMount);
+        darkHeroHandle = mountDarkHero(darkHeroMount, () => {
+          worldMachine.revert();
+        });
       }
       if (darkNarrativeMount && !darkNarrativeHandle) {
         darkNarrativeHandle = mountDarkNarrative(darkNarrativeMount);
       }
-      if (window.scrollY > 0) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
+      if (darkHeroHandle) {
+        darkHeroHandle.destroy();
+        darkHeroHandle = null;
       }
+      if (darkNarrativeHandle) {
+        darkNarrativeHandle.destroy();
+        darkNarrativeHandle = null;
+      }
+      if (heroMount && !heroHandle) {
+        heroHandle = mountLightHero(heroMount, () => {
+          worldMachine.trigger();
+        });
+      }
+      if (hubMount && !hubHandle) {
+        hubHandle = mountLightHub(hubMount);
+      }
+    }
+
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
 

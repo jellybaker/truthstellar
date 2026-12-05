@@ -17,6 +17,9 @@ export interface SiteConfig {
   readonly arcweaveUrl: string | null;
   readonly assets: {
     readonly galaxyLight: string;
+    readonly galaxyDark: string;
+    readonly earthLight: string;
+    readonly earthDark: string;
     readonly wordmark: string;
     readonly characters: {
       readonly stellaLight: string;
@@ -68,6 +71,9 @@ export const CONFIG: SiteConfig = {
   arcweaveUrl: 'https://arcweave.com/app/project/YR6RDLQmlV/play',
   assets: {
     galaxyLight: '/assets/bg/galaxy-light.webp',
+    galaxyDark: '/assets/bg/galaxy-dark.webp',
+    earthLight: '/assets/bg/earth.webp',
+    earthDark: '/assets/bg/earth-bg.webp',
     wordmark: '/assets/brand/truthstellar-word.webp',
     characters: {
       stellaLight: '/assets/characters/light/stella-light.webp',

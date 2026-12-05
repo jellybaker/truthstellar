@@ -2,8 +2,8 @@
   "generatedFrom": "ASSETS.md + /public/assets inspection + owner decisions",
   "basePath": "/assets/",
   "summary": {
-    "ready": 32,
-    "decisionRequired": 1,
+    "ready": 35,
+    "decisionRequired": 0,
     "missing": 0,
     "notPlanned": 1
   },
@@ -26,12 +26,36 @@
         "expectedPath": "bg/galaxy-dark.webp",
         "actualPath": "bg/galaxy-dark.webp",
         "exists": true,
-        "world": "none",
-        "milestone": "none",
-        "status": "DECISION",
+        "world": "dark",
+        "milestone": "M4, M6",
+        "status": "READY",
         "bytes": 78240,
         "dimensions": { "width": 720, "height": 1280 },
-        "notes": "Unused unless owner says otherwise; dark world is plain black (#000) and white (#fff)."
+        "notes": "Dark galaxy starfield backdrop for the missile/dark world per owner instruction."
+      },
+      {
+        "id": "earth-light",
+        "expectedPath": "bg/earth.webp",
+        "actualPath": "bg/earth.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2, M6",
+        "status": "READY",
+        "bytes": 120334,
+        "dimensions": { "width": 1508, "height": 1043 },
+        "notes": "Earth horizon placed on top of galaxy and behind characters and clouds in light world."
+      },
+      {
+        "id": "earth-dark",
+        "expectedPath": "bg/earth-bg.webp",
+        "actualPath": "bg/earth-bg.webp",
+        "exists": true,
+        "world": "dark",
+        "milestone": "M4, M6",
+        "status": "READY",
+        "bytes": 130144,
+        "dimensions": { "width": 1508, "height": 1043 },
+        "notes": "Earth horizon placed on top of dark galaxy and behind characters and clouds in dark world."
       }
     ],
     "characters": [

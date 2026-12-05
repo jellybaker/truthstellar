@@ -89,6 +89,38 @@
   pointer-events: none;
 }
 
+.hero-earth {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: clamp(410px, 122vw, 560px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hero-earth {
+    width: clamp(560px, 66vw, 960px);
+    bottom: -6%;
+  }
+}
+
+.hero-earth-inner {
+  transform: translateX(-50%);
+}
+
+.hero-earth-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.hero-earth-img.is-ready {
+  opacity: 1;
+}
+
 .hero-parallax-layer {
   position: absolute;
   transform: translate3d(0, var(--parallax-y, 0px), 0);
@@ -96,8 +128,9 @@
 }
 
 .hero-clouds-back {
+  position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   pointer-events: none;
 }
 
@@ -213,14 +246,15 @@
   z-index: 7;
   width: min(96vw, 660px);
   aspect-ratio: 2893 / 4092;
-  margin-bottom: clamp(-1.5rem, -1.5dvh, 0rem);
+  margin-bottom: 1rem;
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   .hero-stage-wrap {
-    height: min(94dvh, 880px);
+    height: min(88dvh, 800px);
     width: auto;
+    margin-bottom: clamp(1rem, 3.5dvh, 2.25rem);
   }
 }
 
@@ -280,9 +314,16 @@
 .hero-cloud-foreground {
   left: 50%;
   bottom: -4%;
-  width: max(106vw, 960px);
+  width: max(112vw, 440px);
   z-index: 12;
   pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hero-cloud-foreground {
+    width: max(102vw, 960px);
+    bottom: clamp(-14rem, -18dvh, -8rem);
+  }
 }
 
 .hero-cloud-foreground-inner {

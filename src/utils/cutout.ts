@@ -1,5 +1,13 @@
 export type CutoutBackground = 'white' | 'black';
 
+export interface CutoutOptions {
+  mode?: CutoutBackground;
+  threshold?: number;
+  maxDimension?: number;
+  topEdgeOnly?: boolean;
+  maxChroma?: number;
+}
+
 const cutoutCache = new Map<string, Promise<string>>();
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -17,6 +25,8 @@ function removeOuterBackgroundToBlobUrl(
   mode: CutoutBackground,
   threshold: number,
   maxDimension: number,
+  topEdgeOnly: boolean,
+  maxChroma: number,
 ): Promise<string> {
   const scale = Math.min(1, maxDimension / Math.max(img.naturalWidth, img.naturalHeight));
   const width = Math.max(1, Math.round(img.naturalWidth * scale));
@@ -45,7 +55,8 @@ function removeOuterBackgroundToBlobUrl(
     const g = data[p + 1];
     const b = data[p + 2];
     if (mode === 'white') {
-      return r >= threshold && g >= threshold && b >= threshold;
+      const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+      return r >= threshold && g >= threshold && b >= threshold && chroma <= maxChroma;
     }
     return r <= threshold && g <= threshold && b <= threshold;
   };
@@ -60,11 +71,15 @@ function removeOuterBackgroundToBlobUrl(
 
   for (let x = 0; x < width; x++) {
     enqueueIfBg(x, 0);
-    enqueueIfBg(x, height - 1);
+    if (!topEdgeOnly) {
+      enqueueIfBg(x, height - 1);
+    }
   }
-  for (let y = 0; y < height; y++) {
-    enqueueIfBg(0, y);
-    enqueueIfBg(width - 1, y);
+  if (!topEdgeOnly) {
+    for (let y = 0; y < height; y++) {
+      enqueueIfBg(0, y);
+      enqueueIfBg(width - 1, y);
+    }
   }
 
   while (head < tail) {
@@ -107,12 +122,14 @@ function removeOuterBackgroundToBlobUrl(
  */
 export function getTransparentCutoutUrl(
   src: string,
-  options: { mode?: CutoutBackground; threshold?: number; maxDimension?: number } = {},
+  options: CutoutOptions = {},
 ): Promise<string> {
   const mode = options.mode ?? 'white';
   const threshold = options.threshold ?? (mode === 'white' ? 247 : 18);
   const maxDimension = options.maxDimension ?? 1200;
-  const cacheKey = `${src}|${mode}|${threshold}|${maxDimension}`;
+  const topEdgeOnly = options.topEdgeOnly ?? false;
+  const maxChroma = options.maxChroma ?? 255;
+  const cacheKey = `${src}|${mode}|${threshold}|${maxDimension}|${topEdgeOnly}|${maxChroma}`;
 
   const existing = cutoutCache.get(cacheKey);
   if (existing) {
@@ -120,7 +137,16 @@ export function getTransparentCutoutUrl(
   }
 
   const promise = loadImage(src)
-    .then((img) => removeOuterBackgroundToBlobUrl(img, mode, threshold, maxDimension))
+    .then((img) =>
+      removeOuterBackgroundToBlobUrl(
+        img,
+        mode,
+        threshold,
+        maxDimension,
+        topEdgeOnly,
+        maxChroma,
+      ),
+    )
     .catch(() => src);
 
   cutoutCache.set(cacheKey, promise);
