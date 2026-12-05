@@ -2,8 +2,8 @@
   "generatedFrom": "ASSETS.md + /public/assets inspection + owner decisions",
   "basePath": "/assets/",
   "summary": {
-    "ready": 23,
-    "decisionRequired": 4,
+    "ready": 30,
+    "decisionRequired": 1,
     "missing": 2,
     "notPlanned": 1
   },
@@ -140,70 +140,76 @@
         "dimensions": { "width": 1508, "height": 1043 }
       },
       {
-        "id": "cloud-01",
-        "expectedPath": "fx/cloud-01.webp",
-        "actualPath": null,
-        "candidatesOnDisk": [
-          {
-            "path": "fx/cloud1.webp",
-            "bytes": 53094,
-            "dimensions": { "width": 2893, "height": 4092 }
-          },
-          {
-            "path": "fx/cloudbutbetter-1.webp",
-            "bytes": 6108,
-            "dimensions": { "width": 1059, "height": 694 }
-          }
-        ],
-        "exists": false,
+        "id": "cloud1",
+        "expectedPath": "fx/cloud1.webp",
+        "actualPath": "fx/cloud1.webp",
+        "exists": true,
         "world": "light",
         "milestone": "M2",
-        "status": "DECISION",
-        "notes": "Owner requested keeping cloud1-3 and 'the 2 better ones', moving the rest to /source. Needs clarification on which 2 of cloudbutbetter-1..3 to keep before moving/renaming. Blocks M2."
+        "status": "READY",
+        "bytes": 53094,
+        "dimensions": { "width": 2893, "height": 4092 },
+        "notes": "Kept per owner instruction ('keep all three clouds')."
       },
       {
-        "id": "cloud-02",
-        "expectedPath": "fx/cloud-02.webp",
-        "actualPath": null,
-        "candidatesOnDisk": [
-          {
-            "path": "fx/cloud2.webp",
-            "bytes": 52852,
-            "dimensions": { "width": 2893, "height": 4092 }
-          },
-          {
-            "path": "fx/cloudbutbetter-2.webp",
-            "bytes": 4720,
-            "dimensions": { "width": 1138, "height": 712 }
-          }
-        ],
-        "exists": false,
+        "id": "cloud2",
+        "expectedPath": "fx/cloud2.webp",
+        "actualPath": "fx/cloud2.webp",
+        "exists": true,
         "world": "light",
         "milestone": "M2",
-        "status": "DECISION",
-        "notes": "Owner requested keeping cloud1-3 and 'the 2 better ones', moving the rest to /source. Needs clarification on which 2 of cloudbutbetter-1..3 to keep before moving/renaming. Blocks M2."
+        "status": "READY",
+        "bytes": 52852,
+        "dimensions": { "width": 2893, "height": 4092 },
+        "notes": "Kept per owner instruction ('keep all three clouds')."
       },
       {
-        "id": "cloud-03",
-        "expectedPath": "fx/cloud-03.webp",
-        "actualPath": null,
-        "candidatesOnDisk": [
-          {
-            "path": "fx/cloud3.webp",
-            "bytes": 109406,
-            "dimensions": { "width": 2893, "height": 4092 }
-          },
-          {
-            "path": "fx/cloudbutbetter-3.webp",
-            "bytes": 5194,
-            "dimensions": { "width": 956, "height": 673 }
-          }
-        ],
-        "exists": false,
+        "id": "cloud3",
+        "expectedPath": "fx/cloud3.webp",
+        "actualPath": "fx/cloud3.webp",
+        "exists": true,
         "world": "light",
         "milestone": "M2",
-        "status": "DECISION",
-        "notes": "Owner requested keeping cloud1-3 and 'the 2 better ones', moving the rest to /source. Needs clarification on which 2 of cloudbutbetter-1..3 to keep before moving/renaming. Blocks M2."
+        "status": "READY",
+        "bytes": 109406,
+        "dimensions": { "width": 2893, "height": 4092 },
+        "notes": "Kept on disk per owner instruction ('keep all three clouds')."
+      },
+      {
+        "id": "cloudbutbetter-1",
+        "expectedPath": "fx/cloudbutbetter-1.webp",
+        "actualPath": "fx/cloudbutbetter-1.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 6108,
+        "dimensions": { "width": 1059, "height": 694 },
+        "notes": "Kept per owner instruction ('keep all three clouds')."
+      },
+      {
+        "id": "cloudbutbetter-2",
+        "expectedPath": "fx/cloudbutbetter-2.webp",
+        "actualPath": "fx/cloudbutbetter-2.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 4720,
+        "dimensions": { "width": 1138, "height": 712 },
+        "notes": "Kept per owner instruction ('keep all three clouds')."
+      },
+      {
+        "id": "cloudbutbetter-3",
+        "expectedPath": "fx/cloudbutbetter-3.webp",
+        "actualPath": "fx/cloudbutbetter-3.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 5194,
+        "dimensions": { "width": 956, "height": 673 },
+        "notes": "Kept per owner instruction ('keep all three clouds')."
       }
     ],
     "comics": [

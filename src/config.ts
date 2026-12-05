@@ -32,6 +32,12 @@ export interface SiteConfig {
     readonly fx: {
       readonly cloudForeground: string;
       readonly cloudsTrio: string;
+      readonly cloud1: string;
+      readonly cloud2: string;
+      readonly cloud3: string;
+      readonly cloudBetter1: string;
+      readonly cloudBetter2: string;
+      readonly cloudBetter3: string;
     };
     readonly fonts: {
       readonly typewriter: string;
@@ -73,6 +79,12 @@ export const CONFIG: SiteConfig = {
     fx: {
       cloudForeground: '/assets/fx/cloud-foreground.webp',
       cloudsTrio: '/assets/fx/clouds-trio.webp',
+      cloud1: '/assets/fx/cloud1.webp',
+      cloud2: '/assets/fx/cloud2.webp',
+      cloud3: '/assets/fx/cloud3.webp',
+      cloudBetter1: '/assets/fx/cloudbutbetter-1.webp',
+      cloudBetter2: '/assets/fx/cloudbutbetter-2.webp',
+      cloudBetter3: '/assets/fx/cloudbutbetter-3.webp',
     },
     fonts: {
       typewriter: '/assets/fonts/cour.ttf',
