@@ -2,14 +2,17 @@ import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/hero.css';
+import './styles/hub.css';
 import { CONFIG } from './config.ts';
 import { mountLightHero, type LightHeroHandle } from './hero/lightHero.ts';
+import { mountLightHub, type LightHubHandle } from './hub/lightHub.ts';
 import { worldMachine, type WorldState } from './state/world.ts';
 
 function mountApp(root: HTMLElement): void {
   root.innerHTML = `
     <main class="scaffold-shell" data-testid="scaffold-shell">
       <div data-hero-mount class="light-only-slot"></div>
+      <div data-hub-mount class="light-only-slot"></div>
 
       <section class="scaffold-band scaffold-hub dark-only-slot" aria-labelledby="dark-hero-heading">
         <div class="scaffold-inner">
@@ -21,16 +24,6 @@ function mountApp(root: HTMLElement): void {
           <div>
             <span class="scaffold-status" data-testid="world-status" aria-live="polite"></span>
           </div>
-        </div>
-      </section>
-
-      <section class="scaffold-band scaffold-hub light-only-slot" aria-labelledby="hub-heading">
-        <div class="scaffold-inner">
-          <p class="scaffold-label">M3 Slot Placeholder (Light World Only)</p>
-          <h2 id="hub-heading" class="scaffold-title">Hub Region</h2>
-          <p class="scaffold-copy">
-            Reserved for comics showcase (${CONFIG.comicsCount} pages) and lazy-loaded game mount slots.
-          </p>
         </div>
       </section>
 
@@ -56,8 +49,11 @@ function mountApp(root: HTMLElement): void {
   `;
 
   const heroMount = root.querySelector<HTMLElement>('[data-hero-mount]');
+  const hubMount = root.querySelector<HTMLElement>('[data-hub-mount]');
   const statusEl = root.querySelector<HTMLElement>('[data-testid="world-status"]');
+
   let heroHandle: LightHeroHandle | null = null;
+  let hubHandle: LightHubHandle | null = null;
 
   if (heroMount) {
     heroHandle = mountLightHero(heroMount, () => {
@@ -65,15 +61,25 @@ function mountApp(root: HTMLElement): void {
     });
   }
 
+  if (hubMount) {
+    hubHandle = mountLightHub(hubMount);
+  }
+
   const syncState = (state: WorldState): void => {
     if (statusEl) {
       statusEl.textContent = `world: ${state.world} | triggered: ${state.triggered}`;
     }
-    if (state.triggered && heroHandle) {
-      heroHandle.destroy();
-      heroHandle = null;
-      if (heroMount) {
-        heroMount.innerHTML = '';
+    if (state.triggered) {
+      if (heroHandle) {
+        heroHandle.destroy();
+        heroHandle = null;
+        if (heroMount) {
+          heroMount.innerHTML = '';
+        }
+      }
+      if (hubHandle) {
+        hubHandle.unmount();
+        hubHandle = null;
       }
     }
   };
