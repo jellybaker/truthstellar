@@ -2,8 +2,14 @@ import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/hero.css';
+import './styles/darkHero.css';
 import './styles/hub.css';
 import { CONFIG } from './config.ts';
+import {
+  mountDarkHero,
+  preloadDarkHeroAssets,
+  type DarkHeroHandle,
+} from './hero/darkHero.ts';
 import { mountLightHero, type LightHeroHandle } from './hero/lightHero.ts';
 import { mountLightHub, type LightHubHandle } from './hub/lightHub.ts';
 import { worldMachine, type WorldState } from './state/world.ts';
@@ -12,28 +18,19 @@ function mountApp(root: HTMLElement): void {
   root.innerHTML = `
     <main class="scaffold-shell" data-testid="scaffold-shell">
       <div data-hero-mount class="light-only-slot"></div>
+      <div data-dark-hero-mount class="dark-only-slot"></div>
       <div data-hub-mount class="light-only-slot"></div>
-
-      <section class="scaffold-band scaffold-hub dark-only-slot" aria-labelledby="dark-hero-heading">
-        <div class="scaffold-inner">
-          <p class="scaffold-label">Dark World Active (M4/M5 Pending)</p>
-          <h1 id="dark-hero-heading" class="scaffold-title">The Midnight Void</h1>
-          <p class="scaffold-copy">
-            Color drained. Light world hero and hub unmounted.
-          </p>
-          <div>
-            <span class="scaffold-status" data-testid="world-status" aria-live="polite"></span>
-          </div>
-        </div>
-      </section>
 
       <section class="scaffold-band scaffold-hub dark-only-slot" aria-labelledby="narrative-heading">
         <div class="scaffold-inner">
           <p class="scaffold-label">M5 Slot Placeholder (Dark World Only)</p>
-          <h2 id="narrative-heading" class="scaffold-title">Narrative Scroll</h2>
+          <h1 id="narrative-heading" class="scaffold-title">The Midnight Void</h1>
           <p class="scaffold-copy">
             Monochrome void locked. Reserved for Andrej's letter and son's drawing.
           </p>
+          <div>
+            <span class="scaffold-status" data-testid="world-status" aria-live="polite"></span>
+          </div>
         </div>
       </section>
 
@@ -49,10 +46,12 @@ function mountApp(root: HTMLElement): void {
   `;
 
   const heroMount = root.querySelector<HTMLElement>('[data-hero-mount]');
+  const darkHeroMount = root.querySelector<HTMLElement>('[data-dark-hero-mount]');
   const hubMount = root.querySelector<HTMLElement>('[data-hub-mount]');
   const statusEl = root.querySelector<HTMLElement>('[data-testid="world-status"]');
 
   let heroHandle: LightHeroHandle | null = null;
+  let darkHeroHandle: DarkHeroHandle | null = null;
   let hubHandle: LightHubHandle | null = null;
 
   if (heroMount) {
@@ -63,6 +62,13 @@ function mountApp(root: HTMLElement): void {
 
   if (hubMount) {
     hubHandle = mountLightHub(hubMount);
+  }
+
+  // Pre-warm dark-world cutouts after initial light-world frame settles.
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => preloadDarkHeroAssets());
+  } else {
+    window.setTimeout(preloadDarkHeroAssets, 400);
   }
 
   const syncState = (state: WorldState): void => {
@@ -80,6 +86,9 @@ function mountApp(root: HTMLElement): void {
       if (hubHandle) {
         hubHandle.unmount();
         hubHandle = null;
+      }
+      if (darkHeroMount && !darkHeroHandle) {
+        darkHeroHandle = mountDarkHero(darkHeroMount);
       }
     }
   };
