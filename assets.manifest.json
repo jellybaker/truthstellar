@@ -1,0 +1,403 @@
+{
+  "generatedFrom": "ASSETS.md + /public/assets inspection + owner decisions",
+  "basePath": "/assets/",
+  "summary": {
+    "ready": 23,
+    "decisionRequired": 4,
+    "missing": 2,
+    "notPlanned": 1
+  },
+  "assets": {
+    "backgrounds": [
+      {
+        "id": "galaxy-light",
+        "expectedPath": "bg/galaxy-light.webp",
+        "actualPath": "bg/galaxy-light.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 220582,
+        "dimensions": { "width": 720, "height": 1280 },
+        "notes": "Portrait aspect ratio (720x1280, 9:16). Single flattened image per SPEC.md/ASSETS.md."
+      },
+      {
+        "id": "galaxy-dark",
+        "expectedPath": "bg/galaxy-dark.webp",
+        "actualPath": "bg/galaxy-dark.webp",
+        "exists": true,
+        "world": "none",
+        "milestone": "none",
+        "status": "DECISION",
+        "bytes": 78240,
+        "dimensions": { "width": 720, "height": 1280 },
+        "notes": "Unused unless owner says otherwise; dark world is plain black (#000) and white (#fff)."
+      }
+    ],
+    "characters": [
+      {
+        "id": "stella-light",
+        "expectedPath": "characters/light/stella-light.webp",
+        "actualPath": "characters/light/stella-light.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 63666,
+        "dimensions": { "width": 2893, "height": 4092 }
+      },
+      {
+        "id": "milena-light",
+        "expectedPath": "characters/light/milena-light.webp",
+        "actualPath": "characters/light/milena-light.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 69098,
+        "dimensions": { "width": 2893, "height": 4092 }
+      },
+      {
+        "id": "andrej-light",
+        "expectedPath": "characters/light/andrej-light.webp",
+        "actualPath": "characters/light/andrej-light.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 54616,
+        "dimensions": { "width": 2893, "height": 4092 }
+      },
+      {
+        "id": "stella-dark",
+        "expectedPath": "characters/dark/stella-dark.webp",
+        "actualPath": "characters/dark/stella-dark.webp",
+        "exists": true,
+        "world": "dark",
+        "milestone": "M4",
+        "status": "READY",
+        "bytes": 71836,
+        "dimensions": { "width": 2893, "height": 4092 }
+      },
+      {
+        "id": "milena-dark",
+        "expectedPath": "characters/dark/milena-dark.webp",
+        "actualPath": "characters/dark/milena-dark.webp",
+        "exists": true,
+        "world": "dark",
+        "milestone": "M4",
+        "status": "READY",
+        "bytes": 74586,
+        "dimensions": { "width": 2893, "height": 4092 }
+      }
+    ],
+    "props": [
+      {
+        "id": "balloon",
+        "expectedPath": "props/balloon.webp",
+        "actualPath": "props/balloon.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2, M4",
+        "status": "READY",
+        "bytes": 33602,
+        "dimensions": { "width": 2893, "height": 4092 }
+      },
+      {
+        "id": "missile",
+        "expectedPath": "props/missile.webp",
+        "actualPath": "props/missile.webp",
+        "exists": true,
+        "world": "dark",
+        "milestone": "M4",
+        "status": "READY",
+        "bytes": 44016,
+        "dimensions": { "width": 2893, "height": 4092 },
+        "notes": "Confirmed by owner and renamed from props/fighter_jet.webp."
+      }
+    ],
+    "fx": [
+      {
+        "id": "cloud-foreground",
+        "expectedPath": "fx/cloud-foreground.webp",
+        "actualPath": "fx/cloud-foreground.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 12984,
+        "dimensions": { "width": 1207, "height": 835 }
+      },
+      {
+        "id": "clouds-trio",
+        "expectedPath": "fx/clouds-trio.webp",
+        "actualPath": "fx/clouds-trio.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 8304,
+        "dimensions": { "width": 1508, "height": 1043 }
+      },
+      {
+        "id": "cloud-01",
+        "expectedPath": "fx/cloud-01.webp",
+        "actualPath": null,
+        "candidatesOnDisk": [
+          {
+            "path": "fx/cloud1.webp",
+            "bytes": 53094,
+            "dimensions": { "width": 2893, "height": 4092 }
+          },
+          {
+            "path": "fx/cloudbutbetter-1.webp",
+            "bytes": 6108,
+            "dimensions": { "width": 1059, "height": 694 }
+          }
+        ],
+        "exists": false,
+        "world": "light",
+        "milestone": "M2",
+        "status": "DECISION",
+        "notes": "Owner requested keeping cloud1-3 and 'the 2 better ones', moving the rest to /source. Needs clarification on which 2 of cloudbutbetter-1..3 to keep before moving/renaming. Blocks M2."
+      },
+      {
+        "id": "cloud-02",
+        "expectedPath": "fx/cloud-02.webp",
+        "actualPath": null,
+        "candidatesOnDisk": [
+          {
+            "path": "fx/cloud2.webp",
+            "bytes": 52852,
+            "dimensions": { "width": 2893, "height": 4092 }
+          },
+          {
+            "path": "fx/cloudbutbetter-2.webp",
+            "bytes": 4720,
+            "dimensions": { "width": 1138, "height": 712 }
+          }
+        ],
+        "exists": false,
+        "world": "light",
+        "milestone": "M2",
+        "status": "DECISION",
+        "notes": "Owner requested keeping cloud1-3 and 'the 2 better ones', moving the rest to /source. Needs clarification on which 2 of cloudbutbetter-1..3 to keep before moving/renaming. Blocks M2."
+      },
+      {
+        "id": "cloud-03",
+        "expectedPath": "fx/cloud-03.webp",
+        "actualPath": null,
+        "candidatesOnDisk": [
+          {
+            "path": "fx/cloud3.webp",
+            "bytes": 109406,
+            "dimensions": { "width": 2893, "height": 4092 }
+          },
+          {
+            "path": "fx/cloudbutbetter-3.webp",
+            "bytes": 5194,
+            "dimensions": { "width": 956, "height": 673 }
+          }
+        ],
+        "exists": false,
+        "world": "light",
+        "milestone": "M2",
+        "status": "DECISION",
+        "notes": "Owner requested keeping cloud1-3 and 'the 2 better ones', moving the rest to /source. Needs clarification on which 2 of cloudbutbetter-1..3 to keep before moving/renaming. Blocks M2."
+      }
+    ],
+    "comics": [
+      {
+        "id": "comic-01",
+        "expectedPath": "comics/comic-01.webp",
+        "actualPath": "comics/comic-01.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 287932,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-02",
+        "expectedPath": "comics/comic-02.webp",
+        "actualPath": "comics/comic-02.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 209112,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-03",
+        "expectedPath": "comics/comic-03.webp",
+        "actualPath": "comics/comic-03.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 229386,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-04",
+        "expectedPath": "comics/comic-04.webp",
+        "actualPath": "comics/comic-04.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 219214,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-05",
+        "expectedPath": "comics/comic-05.webp",
+        "actualPath": "comics/comic-05.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 225192,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-06",
+        "expectedPath": "comics/comic-06.webp",
+        "actualPath": "comics/comic-06.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 202858,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-07",
+        "expectedPath": "comics/comic-07.webp",
+        "actualPath": "comics/comic-07.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 222642,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-08",
+        "expectedPath": "comics/comic-08.webp",
+        "actualPath": "comics/comic-08.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 221346,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-09",
+        "expectedPath": "comics/comic-09.webp",
+        "actualPath": "comics/comic-09.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 231848,
+        "dimensions": { "width": 838, "height": 1190 }
+      },
+      {
+        "id": "comic-10",
+        "expectedPath": "comics/comic-10.webp",
+        "actualPath": "comics/comic-10.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M3",
+        "status": "READY",
+        "bytes": 275748,
+        "dimensions": { "width": 838, "height": 1190 }
+      }
+    ],
+    "brand": [
+      {
+        "id": "truthstellar-word",
+        "expectedPath": "brand/truthstellar-word.webp",
+        "actualPath": "brand/truthstellar-word.webp",
+        "exists": true,
+        "world": "light",
+        "milestone": "M2",
+        "status": "READY",
+        "bytes": 67958,
+        "dimensions": { "width": 1600, "height": 833 },
+        "notes": "Owner confirmed placement in hero."
+      }
+    ],
+    "narrative": [
+      {
+        "id": "letter",
+        "expectedPath": "narrative/letter.txt",
+        "actualPath": null,
+        "exists": false,
+        "world": "dark",
+        "milestone": "M5",
+        "status": "MISSING",
+        "notes": "Verbatim letter, Andrej to Milena. Owner will provide later. Blocks M5."
+      },
+      {
+        "id": "son-drawing",
+        "expectedPath": "narrative/son-drawing.webp",
+        "actualPath": null,
+        "exists": false,
+        "world": "dark",
+        "milestone": "M5",
+        "status": "MISSING",
+        "notes": "Hand-drawn picture by Andrej's son. Owner will provide later. Blocks M5."
+      },
+      {
+        "id": "paper-a4",
+        "expectedPath": "narrative/paper-a4.webp",
+        "actualPath": null,
+        "exists": false,
+        "world": "dark",
+        "milestone": "M5",
+        "status": "NOT PLANNED",
+        "notes": "Build A4 paper in CSS (white, soft shadow) unless owner supplies one."
+      }
+    ],
+    "fonts": [
+      {
+        "id": "typewriter-font",
+        "expectedPath": "fonts/cour.ttf",
+        "actualPath": "fonts/cour.ttf",
+        "exists": true,
+        "world": "dark",
+        "milestone": "M5",
+        "status": "READY",
+        "bytes": 709600,
+        "notes": "Confirmed by owner as self-hosted typewriter font (cour.ttf)."
+      },
+      {
+        "id": "eb-garamond-variable",
+        "expectedPath": "fonts/EB_Garamond/EBGaramond-VariableFont_wght.ttf",
+        "actualPath": "fonts/EB_Garamond/EBGaramond-VariableFont_wght.ttf",
+        "exists": true,
+        "world": "both",
+        "milestone": "M1",
+        "status": "READY",
+        "bytes": 808180,
+        "notes": "Confirmed by owner for headings."
+      },
+      {
+        "id": "eb-garamond-italic-variable",
+        "expectedPath": "fonts/EB_Garamond/EBGaramond-Italic-VariableFont_wght.ttf",
+        "actualPath": "fonts/EB_Garamond/EBGaramond-Italic-VariableFont_wght.ttf",
+        "exists": true,
+        "world": "both",
+        "milestone": "M1",
+        "status": "READY",
+        "bytes": 719832,
+        "notes": "Italic variable font for EB Garamond headings."
+      }
+    ]
+  }
+}
