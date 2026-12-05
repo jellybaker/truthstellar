@@ -1,0 +1,124 @@
+.narrative-dark {
+  width: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  padding: clamp(4rem, 10dvh, 8rem) 1.25rem clamp(5rem, 12dvh, 9rem);
+}
+
+.narrative-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(5rem, 14dvh, 10rem);
+}
+
+/* A4 white paper sheet floating in the black void */
+.letter-paper {
+  width: 100%;
+  max-width: 720px;
+  background-color: #ffffff;
+  color: #111111;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 4.25rem);
+  box-shadow:
+    0 24px 72px rgba(255, 255, 255, 0.1),
+    0 2px 12px rgba(255, 255, 255, 0.08);
+  border: 1px solid #e5e5e5;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 420ms ease-out,
+    transform 420ms ease-out;
+}
+
+.letter-paper.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.letter-body {
+  font-family: var(--font-typewriter);
+  font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+  line-height: 1.75;
+  color: #111111;
+}
+
+.letter-paragraph {
+  margin: 0 0 1.25em;
+}
+
+.letter-paragraph:first-child {
+  margin-bottom: 1.75em;
+}
+
+.letter-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* Son's drawing acting as the secret door to Arcweave */
+.son-drawing-stage {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 420ms ease-out,
+    transform 420ms ease-out;
+}
+
+.son-drawing-stage.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.son-drawing-door {
+  display: block;
+  width: 100%;
+  background-color: #ffffff;
+  padding: clamp(0.65rem, 2vw, 1.15rem);
+  border: 1px solid #d4d4d4;
+  box-shadow: 0 20px 64px rgba(255, 255, 255, 0.09);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 280ms ease-out,
+    box-shadow 280ms ease-out;
+}
+
+.son-drawing-door:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 28px 80px rgba(255, 255, 255, 0.16);
+}
+
+.son-drawing-door:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 6px;
+}
+
+.son-drawing-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1509 / 1042;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-paper,
+  .son-drawing-stage {
+    opacity: 1;
+    transform: none;
+    transition: opacity 160ms ease-out;
+  }
+
+  .son-drawing-door {
+    transition: box-shadow 160ms ease-out;
+  }
+
+  .son-drawing-door:hover {
+    transform: none;
+  }
+}

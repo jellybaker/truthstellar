@@ -35,10 +35,9 @@ export function preloadDarkHeroAssets(): void {
 }
 
 /**
- * Mounts the Milestone 4 Midnight Void hero:
+ * Mounts the Midnight Void hero:
  * - Strictly monochrome (#000, #fff, greys; zero hue)
- * - Swaps Stella and Milena to their dark cutouts
- * - Omits Andrej entirely (no dark asset)
+ * - Swaps Stella and Milena to their dark cutouts while keeping Andrej's cutout
  * - Morphs the balloon into the missile and locks it stationary in the sky
  */
 export function mountDarkHero(container: HTMLElement): DarkHeroHandle {
@@ -57,6 +56,15 @@ export function mountDarkHero(container: HTMLElement): DarkHeroHandle {
             src="${CONFIG.assets.characters.milenaDark}"
             alt="Milena"
             data-testid="milena-dark"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-dark-layer">
+          <img
+            class="hero-dark-img"
+            src="${CONFIG.assets.characters.andrejLight}"
+            alt="Andrej"
+            data-testid="andrej-dark"
             decoding="async"
           />
         </div>

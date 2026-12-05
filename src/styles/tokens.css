@@ -5,12 +5,9 @@
 
   /* Light world scaffold palette */
   --bg-surface: #f4f1fa;
-  --bg-card: #ffffff;
   --fg-primary: #1a1528;
   --fg-muted: #5a5270;
   --border-subtle: #d6cee8;
-  --accent-trigger: #c82333;
-  --accent-trigger-fg: #ffffff;
 
   --motion-duration: 280ms;
   --motion-ease: ease-out;
@@ -19,12 +16,9 @@
 [data-world='dark'] {
   /* Strict monochrome dark world: #000, #fff, and neutral greys only. Zero hue. */
   --bg-surface: #000000;
-  --bg-card: #0a0a0a;
   --fg-primary: #ffffff;
   --fg-muted: #a3a3a3;
-  --border-subtle: #333333;
-  --accent-trigger: #ffffff;
-  --accent-trigger-fg: #000000;
+  --border-subtle: #222222;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -35,8 +35,7 @@ h3 {
 
 .scaffold-band {
   width: 100%;
-  padding: 3rem 1.25rem;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 2rem 1.25rem;
 }
 
 .scaffold-inner {
@@ -44,23 +43,10 @@ h3 {
   margin: 0 auto;
 }
 
-.scaffold-hero {
-  min-height: 85dvh;
-  display: flex;
-  align-items: center;
-}
-
-.scaffold-hub {
-  min-height: 70dvh;
-  display: flex;
-  align-items: center;
-}
-
 .scaffold-footer {
-  min-height: 40dvh;
-  display: flex;
-  align-items: center;
-  border-bottom: none;
+  margin-top: auto;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
 }
 
 .scaffold-label {
@@ -68,53 +54,7 @@ h3 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--fg-muted);
-  margin-bottom: 0.75rem;
-}
-
-.scaffold-title {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  margin-bottom: 1rem;
-}
-
-.scaffold-copy {
-  font-family: var(--font-typewriter);
-  font-size: 0.95rem;
-  color: var(--fg-muted);
-  max-width: 58ch;
-  margin: 0 0 1.5rem;
-}
-
-.scaffold-status {
-  display: inline-block;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-card);
-  font-family: var(--font-typewriter);
-  font-size: 0.875rem;
-  margin-bottom: 1.25rem;
-}
-
-.scaffold-trigger {
-  appearance: none;
-  border: 1px solid var(--accent-trigger);
-  background-color: var(--accent-trigger);
-  color: var(--accent-trigger-fg);
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.75rem 1.25rem;
-  cursor: pointer;
-  transition: opacity var(--motion-duration) var(--motion-ease);
-}
-
-.scaffold-trigger:disabled {
-  cursor: default;
-  opacity: 0.75;
-}
-
-.scaffold-trigger:focus-visible {
-  outline: 2px solid var(--fg-primary);
-  outline-offset: 3px;
+  margin: 0;
 }
 
 [data-world='dark'] .light-only-slot {

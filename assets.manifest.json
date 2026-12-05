@@ -62,11 +62,12 @@
         "expectedPath": "characters/light/andrej-light.webp",
         "actualPath": "characters/light/andrej-light.webp",
         "exists": true,
-        "world": "light",
-        "milestone": "M2",
+        "world": "both",
+        "milestone": "M2, M4",
         "status": "READY",
         "bytes": 54616,
-        "dimensions": { "width": 2893, "height": 4092 }
+        "dimensions": { "width": 2893, "height": 4092 },
+        "notes": "Kept in dark world as well per owner instruction."
       },
       {
         "id": "stella-dark",

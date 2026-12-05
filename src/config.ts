@@ -39,6 +39,10 @@ export interface SiteConfig {
       readonly cloudBetter2: string;
       readonly cloudBetter3: string;
     };
+    readonly narrative: {
+      readonly letter: string;
+      readonly sonDrawing: string;
+    };
     readonly fonts: {
       readonly typewriter: string;
       readonly headingRegular: string;
@@ -85,6 +89,10 @@ export const CONFIG: SiteConfig = {
       cloudBetter1: '/assets/fx/cloudbutbetter-1.webp',
       cloudBetter2: '/assets/fx/cloudbutbetter-2.webp',
       cloudBetter3: '/assets/fx/cloudbutbetter-3.webp',
+    },
+    narrative: {
+      letter: '/assets/narrative/letter.txt',
+      sonDrawing: '/assets/narrative/son-drawing.webp',
     },
     fonts: {
       typewriter: '/assets/fonts/cour.ttf',
