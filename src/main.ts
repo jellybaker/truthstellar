@@ -31,7 +31,7 @@ function mountApp(root: HTMLElement): void {
         <div data-light-hub></div>
         <div data-dark-narrative></div>
       </main>
-      <footer class="site-footer">TruthStellar</footer>
+      <footer class="site-footer">TruthStellar <a class="dev-page-link" href="https://github.com/jellybaker/truthstellar" target="_blank" rel="noopener noreferrer">dev page</a></footer>
     </div>
   `;
 

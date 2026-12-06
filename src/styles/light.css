@@ -464,6 +464,10 @@
     max-width: 100%;
     margin-inline: auto;
   }
+
+  .card[data-game-card='endless-runner'] h3 {
+    padding-right: 100px;
+  }
 }
 
 .cards {
@@ -476,6 +480,7 @@
 .card[data-game-card='endless-runner'] {
   min-height: 0;
   transform: none;
+  overflow: visible;
 }
 
 .card {
@@ -489,7 +494,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .card:nth-child(odd) {
@@ -532,6 +537,43 @@
   width: 96px;
   opacity: 0.9;
   pointer-events: none;
+}
+
+.card[data-game-card='endless-runner'] .ico {
+  right: 0;
+  top: var(--stella-offset-y);
+  width: var(--stella-width);
+  z-index: 6;
+  opacity: 1;
+  transform: translateX(var(--stella-offset-x)) rotate(var(--stella-rotation));
+  transform-origin: center;
+  filter: drop-shadow(var(--stella-shadow));
+}
+
+.card[data-game-card='endless-runner'] h3 {
+  padding-right: 120px;
+}
+
+.site-footer .dev-page-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--fg-muted);
+  font: 400 0.68rem var(--font-typewriter);
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  text-transform: lowercase;
+  opacity: 0.55;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+
+.site-footer .dev-page-link:hover,
+.site-footer .dev-page-link:focus-visible {
+  opacity: 0.95;
+}
+
+html[data-world='dark'] .site-footer .dev-page-link {
+  display: none;
 }
 
 .game-slot {

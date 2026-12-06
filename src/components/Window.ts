@@ -70,7 +70,7 @@ export function buildWindowHtml({
     : '';
 
   return `
-    <div class="ts-window-clip" style="display:block;width:100%;min-width:0;overflow-x:clip">
+    <div class="ts-window-clip" style="display:block;width:100%;min-width:0;overflow-x:visible">
     <section
       class="ts-window ts-window--${world} ts-window--tilt-${tilt}"
       data-window

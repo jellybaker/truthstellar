@@ -23,6 +23,11 @@
   --window-dot-border: #1a1528;
   --window-tilt-left: 0deg;
   --window-tilt-right: 0deg;
+  --stella-offset-x: 45%;
+  --stella-offset-y: -10px;
+  --stella-width: 160px;
+  --stella-rotation: 6deg;
+  --stella-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
   --tape-color: rgba(202, 168, 111, 0.72);
   --tape-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
   --tape-fade-duration: 300ms;
@@ -69,6 +74,9 @@ html[data-world='dark'] {
   :root {
     --window-tilt-left: 0deg;
     --window-tilt-right: 0deg;
+    --stella-offset-x: 15%;
+    --stella-offset-y: -6px;
+    --stella-width: 112px;
   }
 }
 
