@@ -26,6 +26,9 @@
 
   --cursor-default: url('/assets/cursor/cursor.webp') 0 0, auto;
   --cursor-pointer: url('/assets/cursor/cursor.webp') 0 0, pointer;
+  --cursor-glow-core: rgba(255, 215, 110, 0.55);
+  --cursor-glow-mid: rgba(245, 185, 66, 0.18);
+  --cursor-sparkle: #ffe28a;
 
   --motion-duration: 280ms;
   --motion-ease: ease-out;
@@ -49,6 +52,9 @@ html[data-world='dark'] {
 
   --cursor-default: url('/assets/cursor/cursor-dark.png') 0 0, auto;
   --cursor-pointer: url('/assets/cursor/cursor-dark.png') 0 0, pointer;
+  --cursor-glow-core: rgba(255, 255, 255, 0.35);
+  --cursor-glow-mid: rgba(255, 255, 255, 0.1);
+  --cursor-sparkle: #ffffff;
 }
 
 @media (max-width: 640px) {

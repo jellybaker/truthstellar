@@ -1,0 +1,51 @@
+/* ================= CURSOR UNDERGLOW & SPARKLES ================= */
+.cursor-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--cursor-glow-core) 0%,
+    var(--cursor-glow-mid) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 180ms ease-out;
+}
+
+.cursor-glow.is-active {
+  opacity: 1;
+}
+
+.cursor-sparkle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cursor-sparkle);
+  box-shadow: 0 0 4px var(--cursor-glow-core);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-fx {
+    display: none;
+  }
+}

@@ -1,8 +1,10 @@
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/cursor.css';
 import './styles/window.css';
 import './styles/light.css';
 import './styles/dark.css';
+import { mountCursorGlow } from './components/CursorGlow.ts';
 import { prefersReducedMotion, worldMachine, type WorldState } from './core/world.ts';
 import { registerFonts } from './styles/fonts.ts';
 import { mountDarkActors, preloadDarkAssets, type DarkHeroHandle } from './worlds/dark/hero.ts';
@@ -117,4 +119,5 @@ const appRoot = document.getElementById('app');
 if (appRoot) {
   registerFonts();
   mountApp(appRoot);
+  mountCursorGlow();
 }
