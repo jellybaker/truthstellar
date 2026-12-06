@@ -4,7 +4,9 @@ import './styles/cursor.css';
 import './styles/window.css';
 import './styles/light.css';
 import './styles/dark.css';
+import './styles/loader.css';
 import { mountCursorGlow } from './components/CursorGlow.ts';
+import { mountCloudLoader } from './components/CloudLoader.ts';
 import { prefersReducedMotion, worldMachine, type WorldState } from './core/world.ts';
 import { registerFonts } from './styles/fonts.ts';
 import { mountDarkActors, preloadDarkAssets, type DarkHeroHandle } from './worlds/dark/hero.ts';
@@ -46,11 +48,7 @@ function mountApp(root: HTMLElement): void {
 
   const sky = mountSky(skyEl, heroEl);
 
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => {
-      heroEl.classList.add('go');
-    });
-  });
+  mountCloudLoader(() => heroEl.classList.add('go'));
 
   if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(() => preloadDarkAssets());

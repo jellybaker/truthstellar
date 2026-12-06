@@ -1,4 +1,4 @@
-import type { World } from '../config.ts';
+import { CONFIG, type World } from '../config.ts';
 import { prefersReducedMotion } from '../core/world.ts';
 
 export type WindowTilt = 'left' | 'right' | 'none';
@@ -11,6 +11,7 @@ export interface WindowProps {
   readonly id?: string;
   readonly testId?: string;
   readonly ariaLabel?: string;
+  readonly tapeIndex?: number;
 }
 
 /** Renders a paper-like panel with world-specific styling via tokens.css. */
@@ -21,10 +22,23 @@ export function buildWindowHtml({
   id,
   testId,
   ariaLabel,
+  tapeIndex = 0,
 }: WindowProps): string {
   const idAttr = id ? ` id="${id}"` : '';
   const testIdAttr = testId ? ` data-testid="${testId}"` : '';
   const ariaAttr = ariaLabel ? ` aria-label="${ariaLabel}"` : '';
+  const tapes = world === 'light'
+    ? CONFIG.assets.fx.tapes
+    : [];
+  const tapeMarkup = tapes.length > 0
+    ? [0, 1].map((side) => {
+        const index = (tapeIndex + side) % tapes.length;
+        const angle = ((tapeIndex * 7 + side * 11) % 17) - 8;
+        return `<img class="tape tape--${side === 0 ? 'left' : 'right'}" src="${tapes[index]}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="--tape-angle:${angle}deg">`;
+      }).join('')
+    : world === 'light'
+      ? '<span class="tape tape--left" aria-hidden="true"></span><span class="tape tape--right" aria-hidden="true"></span>'
+      : '';
 
   return `
     <section
@@ -32,6 +46,7 @@ export function buildWindowHtml({
       data-window
       data-world="${world}"${idAttr}${testIdAttr}${ariaAttr}
     >
+      ${tapeMarkup}
       <div class="ts-window__body">
         ${contentHtml}
       </div>

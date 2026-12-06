@@ -1,0 +1,59 @@
+.cloud-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  background: var(--sky-bg);
+}
+
+.cloud-loader__bank {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  will-change: transform;
+  animation: cloud-loader-bob var(--loader-bob-duration) ease-in-out infinite alternate;
+  transition: transform var(--loader-slide-duration) ease-in-out, opacity var(--loader-fade-duration) ease-in-out;
+}
+
+.cloud-loader__bank--left,
+.cloud-loader__bank--right {
+  top: -10vh;
+  width: 68vw;
+  height: 120vh;
+}
+
+.cloud-loader__bank--left { left: 0; }
+.cloud-loader__bank--right { right: 0; }
+
+.cloud-loader__bank--top,
+.cloud-loader__bank--bottom {
+  left: -10vw;
+  width: 120vw;
+  height: 68vh;
+}
+
+.cloud-loader__bank--top { top: 0; }
+.cloud-loader__bank--bottom { bottom: 0; }
+
+@keyframes cloud-loader-bob {
+  to { transform: translate3d(0, 3px, 0); }
+}
+
+.cloud-loader--reveal .cloud-loader__bank {
+  animation: none;
+}
+
+.cloud-loader--reveal .cloud-loader__bank--left { transform: translateX(-110%); }
+.cloud-loader--reveal .cloud-loader__bank--right { transform: translateX(110%); }
+.cloud-loader--reveal .cloud-loader__bank--top { transform: translateY(-110%); }
+.cloud-loader--reveal .cloud-loader__bank--bottom { transform: translateY(110%); }
+
+.cloud-loader--fade {
+  opacity: 0;
+  transition: opacity var(--loader-fade-duration) ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-loader__bank { animation: none; }
+  .cloud-loader--reveal .cloud-loader__bank { transition: none; }
+}

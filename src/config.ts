@@ -17,6 +17,12 @@ export interface SiteConfig {
     readonly border: '#333333';
   };
   readonly comicsCount: number;
+  readonly loaderTiming: {
+    readonly minWaitMs: number;
+    readonly hardCapMs: number;
+    readonly slideMs: number;
+    readonly fadeMs: number;
+  };
   readonly arcweaveUrl: string;
   readonly assets: {
     readonly scene: {
@@ -42,6 +48,13 @@ export interface SiteConfig {
       readonly paperCloud2: string;
       readonly paperCloud3: string;
       readonly fogs: readonly [string, string, string, string, string];
+      readonly tapes: readonly string[];
+    };
+    readonly loader: {
+      readonly left: string;
+      readonly right: string;
+      readonly top: string;
+      readonly bottom: string;
     };
     readonly narrative: {
       readonly letter: string;
@@ -69,6 +82,7 @@ export const CONFIG: SiteConfig = {
     border: '#333333',
   },
   comicsCount: 10,
+  loaderTiming: { minWaitMs: 2000, hardCapMs: 8000, slideMs: 1800, fadeMs: 300 },
   arcweaveUrl: 'https://arcweave.com/app/project/YR6RDLQmlV/play',
   assets: {
     scene: {
@@ -100,6 +114,13 @@ export const CONFIG: SiteConfig = {
         asset('fx/fog-4.webp'),
         asset('fx/fog-5.webp'),
       ],
+      tapes: [asset('fx/tape/tape-brown.webp'), asset('fx/tape/tape-magical.webp')],
+    },
+    loader: {
+      left: asset('loader/loader-left.webp'),
+      right: asset('loader/loader-right.webp'),
+      top: asset('loader/loader-top.webp'),
+      bottom: asset('loader/loader-bottom.webp'),
     },
     narrative: {
       letter: asset('narrative/letter.txt'),

@@ -52,31 +52,24 @@ function buildGameCardsHtml(): string {
  */
 export function mountLightHub(container: HTMLElement): LightHubHandle {
   const comicsHtml = `
-    <div class="sec light-only" id="story">
-      <p class="eyebrow">Story pages</p>
-      <h2>Comics</h2>
+    <section class="sec light-only" id="story" aria-label="Comics">
       <div class="book">
         <button class="cover" id="openComic" type="button" data-testid="open-comic-cover" aria-label="Open the comic">
           <img class="comic-preview" src="${comicPath(1)}" alt="TruthStellar comic, page 1" width="838" height="1190" loading="lazy" decoding="async">
         </button>
-        <div>
-          <p class="lede comic-instructions">
-            Turn them with the arrow keys and buttons.
-          </p>
+        <div class="comic-action">
           <button class="btn" id="openComic2" type="button" data-testid="open-comic-btn">Read the comic</button>
         </div>
       </div>
-    </div>
+    </section>
   `;
 
   const gamesHtml = `
-    <div class="sec light-only" id="games">
-      <p class="eyebrow">Interactive</p>
-      <h2>Mini-Games</h2>
+    <section class="sec light-only" id="games" aria-label="Mini-games">
       <div class="cards" data-testid="games-grid">
         ${buildGameCardsHtml()}
       </div>
-    </div>
+    </section>
   `;
 
   container.innerHTML = `
@@ -87,6 +80,7 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
         tilt: 'left',
         contentHtml: comicsHtml,
         ariaLabel: 'Comics',
+        tapeIndex: 0,
       })}
       ${buildWindowHtml({
         world: 'light',
@@ -94,6 +88,7 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
         tilt: 'right',
         contentHtml: gamesHtml,
         ariaLabel: 'Mini-Games',
+        tapeIndex: 1,
       })}
     </div>
 

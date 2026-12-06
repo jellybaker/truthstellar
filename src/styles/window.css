@@ -24,7 +24,7 @@
   border: 1px solid var(--window-border);
   border-radius: 3px;
   box-shadow: var(--window-shadow);
-  overflow: hidden;
+  overflow: visible;
   opacity: var(--window-opacity);
   transform: translate3d(0, var(--window-y), 0) rotate(var(--window-tilt));
   transition:
@@ -64,6 +64,35 @@
   padding: clamp(24px, 4vw, 44px);
 }
 
+.ts-window--light .ts-window__body {
+  padding-block: 56px;
+}
+
+.tape {
+  position: absolute;
+  top: -15px;
+  z-index: 2;
+  width: clamp(75px, 7.64vw, 110px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(var(--tape-angle, 0deg));
+  filter: drop-shadow(var(--tape-shadow));
+  transition: opacity var(--tape-fade-duration) ease-out;
+  transition-delay: 720ms;
+}
+
+.tape--left { left: 14px; }
+.tape--right { right: 14px; }
+
+.ts-window.is-visible .tape { opacity: 1; }
+
+.tape:not(img) {
+  height: 30px;
+  background: var(--tape-color);
+  clip-path: polygon(0 8%, 10% 0, 20% 7%, 30% 0, 40% 8%, 50% 0, 60% 7%, 70% 0, 80% 8%, 90% 0, 100% 7%, 97% 92%, 87% 100%, 77% 92%, 67% 100%, 57% 92%, 47% 100%, 37% 92%, 27% 100%, 17% 92%, 7% 100%);
+}
+
 @media (max-width: 640px) {
   .windows-stack {
     padding-inline: 16px;
@@ -71,6 +100,10 @@
 
   .ts-window__body {
     padding: 20px 16px;
+  }
+
+  .ts-window--light .ts-window__body {
+    padding-block: 32px;
   }
 }
 
@@ -80,4 +113,6 @@
     --window-opacity: 1;
     transition: none;
   }
+
+  .tape { transition: none; transition-delay: 0ms; opacity: 1; }
 }

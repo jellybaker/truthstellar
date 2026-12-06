@@ -366,18 +366,22 @@
 
 .book {
   display: grid;
-  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 48px);
+  grid-template-columns: 300px auto;
+  justify-content: center;
+  gap: 48px;
   align-items: center;
+  text-align: center;
 }
 
-.comic-instructions {
-  margin-bottom: 22px;
+.comic-action {
+  display: flex;
+  justify-content: center;
 }
 
 .cover {
   position: relative;
   aspect-ratio: 2 / 3;
+  width: 300px;
   background: var(--paper);
   border: 1px solid var(--border-subtle);
   border-radius: 3px;
@@ -432,6 +436,10 @@
   transition: transform 0.15s, background 0.15s, color 0.15s;
 }
 
+#openComic2 {
+  padding: 14px 28px;
+}
+
 .btn:hover {
   background: var(--fg-primary);
   color: #ffffff;
@@ -447,11 +455,13 @@
 @media (max-width: 640px) {
   .book {
     grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 24px;
   }
 
   .cover {
-    width: 100%;
-    max-width: 220px;
+    width: 220px;
+    max-width: 100%;
     margin-inline: auto;
   }
 }
@@ -460,6 +470,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 22px;
+  grid-auto-rows: 1fr;
 }
 
 .card[data-game-card='endless-runner'] {
@@ -474,6 +485,7 @@
   border-radius: 0;
   padding: 0;
   min-height: 190px;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
