@@ -26,12 +26,12 @@
   --window-tilt-right: 0deg;
   --stella-offset-x: 20%;
   --stella-offset-y: 0px;
-  --stella-size: 88px;
-  --stella-size-mobile: 62px;
-  --stella-title-space: 100px;
-  --stella-title-space-mobile: 74px;
-  --stella-title-row-height: 165px;
-  --stella-title-row-height-mobile: 118px;
+  --stella-size: 20px;
+  --stella-size-mobile: 18px;
+  --stella-title-space: 42px;
+  --stella-title-space-mobile: 40px;
+  --stella-title-row-height: 38px;
+  --stella-title-row-height-mobile: 34px;
   --stella-rotation: 6deg;
   --stella-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
   --tape-color: rgba(202, 168, 111, 0.72);
