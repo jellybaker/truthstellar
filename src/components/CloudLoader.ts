@@ -152,7 +152,6 @@ export function mountCloudLoader(onReveal: () => void): void {
 
   hardCapTimer = window.setTimeout(beginReveal, CONFIG.loaderTiming.hardCapMs);
   void (async () => {
-    await waitForImages(bankUrls);
     const heroUrls = [
       CONFIG.assets.scene.earth,
       CONFIG.assets.characters.stellaLight,
@@ -161,9 +160,9 @@ export function mountCloudLoader(onReveal: () => void): void {
       CONFIG.assets.props.balloon,
       CONFIG.assets.brand.titleText,
       CONFIG.assets.brand.titleStar,
-      ...CONFIG.assets.fx.fogs,
     ];
-    await waitForImages(heroUrls);
+    await waitForImages([...bankUrls, ...heroUrls]);
+    if (finished) return;
     const remaining = Math.max(0, CONFIG.loaderTiming.minWaitMs - (performance.now() - startedAt));
     readyTimer = window.setTimeout(beginReveal, remaining);
   })();

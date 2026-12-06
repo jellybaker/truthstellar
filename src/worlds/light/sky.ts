@@ -103,6 +103,10 @@ export function mountSky(skyEl: HTMLElement, heroEl: HTMLElement): SkyController
   let isDark = false;
   let destroyed = false;
   let reducedMotion = prefersReducedMotion();
+  let skyRevealRafId = 0;
+  let wispObserver: MutationObserver | null = null;
+  let heroImageObserver: MutationObserver | null = null;
+  let belowHeroImageObserver: MutationObserver | null = null;
 
   const refreshLayers = (): void => {
     layers = Array.from(heroEl.querySelectorAll<HTMLElement>('.px[data-d]')).map((el) => ({
@@ -124,9 +128,29 @@ export function mountSky(skyEl: HTMLElement, heroEl: HTMLElement): SkyController
       el.style.top = `${Math.random() * 80}%`;
       el.style.opacity = (0.35 + z * 0.45).toFixed(2);
       const src = CONFIG.assets.fx.fogs[i % CONFIG.assets.fx.fogs.length];
-      const flip = i % 2 === 1 ? ' style="transform:scaleX(-1)"' : '';
-      el.innerHTML = `<img src="${src}" alt=""${flip}>`;
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.setAttribute('fetchpriority', 'low');
+      img.style.opacity = '0';
+      img.style.transition = 'opacity 800ms ease-out';
+      if (i % 2 === 1) img.style.transform = 'scaleX(-1)';
+      const revealWisp = (): void => {
+        void img.decode().then(() => {
+        const show = (): void => {
+          if (reducedMotion) img.style.transition = 'none';
+          img.style.opacity = '0.85';
+        };
+        if (reducedMotion) show();
+        else window.requestAnimationFrame(show);
+        }).catch(() => undefined);
+      };
+      img.addEventListener('load', revealWisp, { once: true });
+      el.appendChild(img);
       wispsWrap.appendChild(el);
+      if (img.complete && img.naturalWidth > 0) revealWisp();
       wisps.push({
         el,
         z,
@@ -323,6 +347,71 @@ export function mountSky(skyEl: HTMLElement, heroEl: HTMLElement): SkyController
     kick();
   };
 
+  const prepareHeroImage = (img: HTMLImageElement): void => {
+    const animationTarget = img.classList.contains('t') ? img : img.closest<HTMLElement>('.hold');
+    if (!animationTarget) return;
+    animationTarget.style.animationPlayState = 'paused';
+    const markDecoded = (): void => {
+      animationTarget.style.animationPlayState = 'running';
+    };
+    const decode = (): void => {
+      void img.decode().then(markDecoded).catch(() => undefined);
+    };
+    if (img.complete && img.naturalWidth > 0) decode();
+    else if (img.loading === 'lazy') img.addEventListener('load', decode, { once: true });
+    else decode();
+  };
+  heroEl.querySelectorAll<HTMLImageElement>('img').forEach(prepareHeroImage);
+  heroImageObserver = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof HTMLImageElement) prepareHeroImage(node);
+        else if (node instanceof HTMLElement) {
+          node.querySelectorAll<HTMLImageElement>('img').forEach(prepareHeroImage);
+        }
+      }
+    }
+  });
+  heroImageObserver.observe(heroEl, { childList: true, subtree: true });
+
+  const deferBelowHeroImage = (img: HTMLImageElement): void => {
+    if (img.closest('#hero, .cloud-loader, #dark')) return;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+  };
+  document.querySelectorAll<HTMLImageElement>('img').forEach(deferBelowHeroImage);
+  belowHeroImageObserver = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof HTMLImageElement) deferBelowHeroImage(node);
+        else if (node instanceof HTMLElement) {
+          node.querySelectorAll<HTMLImageElement>('img').forEach(deferBelowHeroImage);
+        }
+      }
+    }
+  });
+  belowHeroImageObserver.observe(document.body, { childList: true, subtree: true });
+
+  const prepareWispImage = (img: HTMLImageElement): void => {
+    if (!img.closest('#wisps')) return;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.setAttribute('fetchpriority', 'low');
+  };
+  const existingWispImages = wispsWrap.querySelectorAll<HTMLImageElement>('img');
+  existingWispImages.forEach(prepareWispImage);
+  wispObserver = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof HTMLImageElement) prepareWispImage(node);
+        else if (node instanceof HTMLElement) {
+          node.querySelectorAll<HTMLImageElement>('img').forEach(prepareWispImage);
+        }
+      }
+    }
+  });
+  wispObserver.observe(wispsWrap, { childList: true, subtree: true });
+
   window.addEventListener('resize', onResize);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -341,8 +430,9 @@ export function mountSky(skyEl: HTMLElement, heroEl: HTMLElement): SkyController
   refreshLayers();
   resize();
   rafId = window.requestAnimationFrame(loop);
+  skyRevealRafId = window.requestAnimationFrame(() => skyEl.classList.add('sky-ready'));
   const shootInterval = window.setInterval(spawnShoot, 2600);
-  const shootInitial = window.setTimeout(spawnShoot, 900);
+  spawnShoot();
 
   return {
     refreshLayers,
@@ -358,8 +448,11 @@ export function mountSky(skyEl: HTMLElement, heroEl: HTMLElement): SkyController
     destroy: () => {
       destroyed = true;
       window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(skyRevealRafId);
       window.clearInterval(shootInterval);
-      window.clearTimeout(shootInitial);
+      wispObserver?.disconnect();
+      heroImageObserver?.disconnect();
+      belowHeroImageObserver?.disconnect();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointerMove);

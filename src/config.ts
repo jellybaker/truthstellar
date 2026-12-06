@@ -133,7 +133,7 @@ export const CONFIG: SiteConfig = {
     border: '#333333',
   },
   comicsCount: 10,
-  loaderTiming: { minWaitMs: 2000, hardCapMs: 8000, slideMs: 1600, fadeMs: 400 },
+  loaderTiming: { minWaitMs: 2000, hardCapMs: 5000, slideMs: 1600, fadeMs: 400 },
   arcweaveUrl: 'https://arcweave.com/app/project/YR6RDLQmlV/play',
   assets: {
     scene: {

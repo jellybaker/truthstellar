@@ -3,7 +3,6 @@
   inset: 0;
   z-index: 10000;
   overflow: hidden;
-  background: var(--sky-bg);
 }
 
 .cloud-loader__bank {
