@@ -3,22 +3,22 @@
   --font-typewriter: 'TruthStellar Typewriter', 'Courier New', monospace;
   --font-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Light world scaffold palette */
   --bg-surface: #f4f1fa;
   --fg-primary: #1a1528;
   --fg-muted: #5a5270;
   --border-subtle: #d6cee8;
+  --paper: #f1efea;
+  --void: #000000;
 
   --motion-duration: 280ms;
   --motion-ease: ease-out;
 }
 
-[data-world='dark'] {
-  /* Strict monochrome dark world: #000, #fff, and neutral greys only. Zero hue. */
+html[data-world='dark'] {
   --bg-surface: #000000;
   --fg-primary: #ffffff;
   --fg-muted: #a3a3a3;
-  --border-subtle: #222222;
+  --border-subtle: #262626;
 }
 
 @media (prefers-reduced-motion: reduce) {

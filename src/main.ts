@@ -1,77 +1,83 @@
 import './styles/tokens.css';
 import './styles/base.css';
-import './styles/hero.css';
-import './styles/darkHero.css';
-import './styles/darkNarrative.css';
-import './styles/hub.css';
+import './styles/light.css';
+import './styles/dark.css';
+import { prefersReducedMotion, worldMachine, type WorldState } from './core/world.ts';
 import { registerFonts } from './styles/fonts.ts';
-import {
-  mountDarkHero,
-  preloadDarkHeroAssets,
-  type DarkHeroHandle,
-} from './hero/darkHero.ts';
-import { mountLightHero, type LightHeroHandle } from './hero/lightHero.ts';
-import { mountLightHub, type LightHubHandle } from './hub/lightHub.ts';
+import { mountDarkActors, preloadDarkAssets, type DarkHeroHandle } from './worlds/dark/hero.ts';
 import {
   mountDarkNarrative,
   type DarkNarrativeHandle,
-} from './narrative/darkNarrative.ts';
-import { worldMachine, type WorldState } from './state/world.ts';
+} from './worlds/dark/narrative.ts';
+import {
+  buildSharedHeroShellHtml,
+  mountLightActors,
+  type LightHeroHandle,
+} from './worlds/light/hero.ts';
+import { mountLightHub, type LightHubHandle } from './worlds/light/hub.ts';
+import { mountSky } from './worlds/light/sky.ts';
 
 function mountApp(root: HTMLElement): void {
   root.innerHTML = `
-    <main class="scaffold-shell" data-testid="scaffold-shell">
-      <div data-hero-mount class="light-only-slot"></div>
-      <div data-hub-mount class="light-only-slot"></div>
-      <div data-dark-hero-mount class="dark-only-slot"></div>
-      <div data-dark-narrative-mount class="dark-only-slot"></div>
-
-      <footer class="scaffold-band scaffold-footer">
-        <div class="scaffold-inner">
-          <p class="scaffold-label">TruthStellar</p>
-        </div>
-      </footer>
-    </main>
+    <div class="site-shell">
+      ${buildSharedHeroShellHtml()}
+      <main>
+        <div data-light-hub></div>
+        <div data-dark-narrative></div>
+      </main>
+      <footer class="site-footer">TruthStellar</footer>
+    </div>
   `;
 
-  const heroMount = root.querySelector<HTMLElement>('[data-hero-mount]');
-  const hubMount = root.querySelector<HTMLElement>('[data-hub-mount]');
-  const darkHeroMount = root.querySelector<HTMLElement>('[data-dark-hero-mount]');
-  const darkNarrativeMount = root.querySelector<HTMLElement>('[data-dark-narrative-mount]');
+  const heroEl = root.querySelector<HTMLElement>('#hero');
+  const actorsMount = root.querySelector<HTMLElement>('[data-world-actors]');
+  const rainMount = root.querySelector<HTMLElement>('[data-dark-rain]');
+  const hubMount = root.querySelector<HTMLElement>('[data-light-hub]');
+  const narrativeMount = root.querySelector<HTMLElement>('[data-dark-narrative]');
 
-  let heroHandle: LightHeroHandle | null = null;
+  if (!heroEl || !actorsMount || !rainMount || !hubMount || !narrativeMount) {
+    return;
+  }
+
+  const sky = mountSky(heroEl);
+
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      heroEl.classList.add('go');
+    });
+  });
+
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(() => preloadDarkAssets());
+  } else {
+    globalThis.setTimeout(preloadDarkAssets, 400);
+  }
+
+  let lightActorsHandle: LightHeroHandle | null = null;
   let hubHandle: LightHubHandle | null = null;
   let darkHeroHandle: DarkHeroHandle | null = null;
   let darkNarrativeHandle: DarkNarrativeHandle | null = null;
 
-  // Pre-warm dark-world cutouts after initial light-world frame settles.
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(() => preloadDarkHeroAssets());
-  } else {
-    globalThis.setTimeout(preloadDarkHeroAssets, 400);
-  }
-
-  const syncState = (state: WorldState): void => {
+  const syncWorld = (state: WorldState): void => {
     if (state.world === 'dark') {
-      if (heroHandle) {
-        heroHandle.destroy();
-        heroHandle = null;
-        if (heroMount) {
-          heroMount.innerHTML = '';
-        }
+      if (lightActorsHandle) {
+        lightActorsHandle.destroy();
+        lightActorsHandle = null;
       }
       if (hubHandle) {
         hubHandle.unmount();
         hubHandle = null;
       }
-      if (darkHeroMount && !darkHeroHandle) {
-        darkHeroHandle = mountDarkHero(darkHeroMount, () => {
+      sky.setDark(true);
+      if (!darkHeroHandle) {
+        darkHeroHandle = mountDarkActors(actorsMount, rainMount, () => {
           worldMachine.revert();
         });
       }
-      if (darkNarrativeMount && !darkNarrativeHandle) {
-        darkNarrativeHandle = mountDarkNarrative(darkNarrativeMount);
+      if (!darkNarrativeHandle) {
+        darkNarrativeHandle = mountDarkNarrative(narrativeMount);
       }
+      sky.refreshLayers();
     } else {
       if (darkHeroHandle) {
         darkHeroHandle.destroy();
@@ -81,23 +87,27 @@ function mountApp(root: HTMLElement): void {
         darkNarrativeHandle.destroy();
         darkNarrativeHandle = null;
       }
-      if (heroMount && !heroHandle) {
-        heroHandle = mountLightHero(heroMount, () => {
+      sky.setDark(false);
+      if (!lightActorsHandle) {
+        lightActorsHandle = mountLightActors(actorsMount, () => {
           worldMachine.trigger();
         });
       }
-      if (hubMount && !hubHandle) {
+      if (!hubHandle) {
         hubHandle = mountLightHub(hubMount);
       }
-    }
-
-    if (window.scrollY > 0) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      sky.refreshLayers();
+      if (window.scrollY > 0) {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        });
+      }
     }
   };
 
   worldMachine.bindRoot(document.documentElement);
-  worldMachine.subscribe(syncState);
+  worldMachine.subscribe(syncWorld);
 }
 
 const appRoot = document.getElementById('app');

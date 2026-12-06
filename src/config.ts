@@ -1,5 +1,8 @@
 export type World = 'light' | 'dark';
 
+const BASE_URL = import.meta.env.BASE_URL;
+const asset = (path: string): string => `${BASE_URL}assets/${path}`;
+
 export interface SiteConfig {
   readonly assetBasePath: string;
   readonly initialWorld: World;
@@ -14,13 +17,15 @@ export interface SiteConfig {
     readonly border: '#333333';
   };
   readonly comicsCount: number;
-  readonly arcweaveUrl: string | null;
+  readonly arcweaveUrl: string;
   readonly assets: {
-    readonly galaxyLight: string;
-    readonly galaxyDark: string;
-    readonly earthLight: string;
-    readonly earthDark: string;
-    readonly wordmark: string;
+    readonly scene: {
+      readonly earth: string;
+    };
+    readonly brand: {
+      readonly titleText: string;
+      readonly titleStar: string;
+    };
     readonly characters: {
       readonly stellaLight: string;
       readonly milenaLight: string;
@@ -30,17 +35,13 @@ export interface SiteConfig {
     };
     readonly props: {
       readonly balloon: string;
-      readonly missile: string;
+      readonly bomb: string;
     };
     readonly fx: {
-      readonly cloudForeground: string;
-      readonly cloudsTrio: string;
-      readonly cloud1: string;
-      readonly cloud2: string;
-      readonly cloud3: string;
-      readonly cloudBetter1: string;
-      readonly cloudBetter2: string;
-      readonly cloudBetter3: string;
+      readonly paperCloud1: string;
+      readonly paperCloud2: string;
+      readonly paperCloud3: string;
+      readonly fogs: readonly [string, string, string, string, string];
     };
     readonly narrative: {
       readonly letter: string;
@@ -53,9 +54,6 @@ export interface SiteConfig {
     };
   };
 }
-
-const BASE_URL = import.meta.env.BASE_URL;
-const asset = (path: string): string => `${BASE_URL}assets/${path}`;
 
 export const CONFIG: SiteConfig = {
   assetBasePath: `${BASE_URL}assets`,
@@ -73,11 +71,13 @@ export const CONFIG: SiteConfig = {
   comicsCount: 10,
   arcweaveUrl: 'https://arcweave.com/app/project/YR6RDLQmlV/play',
   assets: {
-    galaxyLight: asset('bg/galaxy-light.webp'),
-    galaxyDark: asset('bg/galaxy-dark.webp'),
-    earthLight: asset('bg/earth.webp'),
-    earthDark: asset('bg/earth-bg.webp'),
-    wordmark: asset('brand/truthstellar-word.webp'),
+    scene: {
+      earth: asset('scene/earth.webp'),
+    },
+    brand: {
+      titleText: asset('brand/title-text.webp'),
+      titleStar: asset('brand/title-star.webp'),
+    },
     characters: {
       stellaLight: asset('characters/light/stella-light.webp'),
       milenaLight: asset('characters/light/milena-light.webp'),
@@ -87,17 +87,19 @@ export const CONFIG: SiteConfig = {
     },
     props: {
       balloon: asset('props/balloon.webp'),
-      missile: asset('props/missile.webp'),
+      bomb: asset('props/bomb.webp'),
     },
     fx: {
-      cloudForeground: asset('fx/cloud-foreground.webp'),
-      cloudsTrio: asset('fx/clouds-trio.webp'),
-      cloud1: asset('fx/cloud1.webp'),
-      cloud2: asset('fx/cloud2.webp'),
-      cloud3: asset('fx/cloud3.webp'),
-      cloudBetter1: asset('fx/cloudbutbetter-1.webp'),
-      cloudBetter2: asset('fx/cloudbutbetter-2.webp'),
-      cloudBetter3: asset('fx/cloudbutbetter-3.webp'),
+      paperCloud1: asset('fx/paper-cloud-1.webp'),
+      paperCloud2: asset('fx/paper-cloud-2.webp'),
+      paperCloud3: asset('fx/paper-cloud-3.webp'),
+      fogs: [
+        asset('fx/fog-1.webp'),
+        asset('fx/fog-2.webp'),
+        asset('fx/fog-3.webp'),
+        asset('fx/fog-4.webp'),
+        asset('fx/fog-5.webp'),
+      ],
     },
     narrative: {
       letter: asset('narrative/letter.txt'),

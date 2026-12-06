@@ -1,4 +1,5 @@
-import { CONFIG } from '../config.ts';
+import { CONFIG } from '../../config.ts';
+import { prefersReducedMotion } from '../../core/world.ts';
 
 export interface DarkNarrativeHandle {
   destroy: () => void;
@@ -20,17 +21,15 @@ function renderLetterParagraphs(target: HTMLElement, rawText: string): void {
 }
 
 /**
- * Mounts the Milestone 5 Dark Narrative Scroll:
- * - White A4 paper floating up with Andrej's verbatim letter in typewriter font
- * - Andrej's son's drawing acting as a clickable secret door to Arcweave
+ * Mounts the dark-world narrative chapter:
+ * - White CSS A4 paper floating up with Andrej's verbatim letter in self-hosted typewriter font
+ * - Andrej's son's drawing (original colored-pencil hue) as a secret door to Arcweave
  */
 export function mountDarkNarrative(container: HTMLElement): DarkNarrativeHandle {
   let destroyed = false;
 
-  const arcweaveHref = CONFIG.arcweaveUrl ?? '#';
-
   container.innerHTML = `
-    <section class="narrative-dark" data-testid="dark-narrative" aria-label="Andrej's Letter and Drawing">
+    <section id="dark" data-testid="dark-narrative" aria-label="Another timeline">
       <div class="narrative-inner">
         <article class="letter-paper" data-testid="letter-paper" aria-label="Letter from Andrej to Milena">
           <div class="letter-body" data-testid="letter-body"></div>
@@ -40,8 +39,8 @@ export function mountDarkNarrative(container: HTMLElement): DarkNarrativeHandle 
           <a
             class="son-drawing-door"
             data-testid="son-drawing-link"
-            href="${arcweaveHref}"
-            aria-label="Andrej's son's drawing — enter the visual novel"
+            href="${CONFIG.arcweaveUrl}"
+            aria-label="Andrej's son's drawing — continue in the visual novel"
           >
             <img
               class="son-drawing-img"
@@ -65,24 +64,21 @@ export function mountDarkNarrative(container: HTMLElement): DarkNarrativeHandle 
   void fetch(CONFIG.assets.narrative.letter)
     .then((res) => {
       if (!res.ok) {
-        throw new Error(`Failed to fetch letter (${res.status})`);
+        throw new Error(`Failed to load letter (${res.status})`);
       }
       return res.text();
     })
     .then((text) => {
-      if (destroyed || !letterBody) {
-        return;
+      if (!destroyed && letterBody) {
+        renderLetterParagraphs(letterBody, text);
       }
-      renderLetterParagraphs(letterBody, text);
     })
     .catch(() => {
-      // Keep empty rather than fabricating story text.
+      // Never invent fallback story text.
     });
 
   let observer: IntersectionObserver | null = null;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (reducedMotion || !('IntersectionObserver' in window)) {
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
     letterPaper?.classList.add('is-visible');
     drawingStage?.classList.add('is-visible');
   } else {
@@ -95,9 +91,8 @@ export function mountDarkNarrative(container: HTMLElement): DarkNarrativeHandle 
           }
         }
       },
-      { threshold: 0.05, rootMargin: '0px' },
+      { threshold: 0.05 },
     );
-
     if (letterPaper) observer.observe(letterPaper);
     if (drawingStage) observer.observe(drawingStage);
   }

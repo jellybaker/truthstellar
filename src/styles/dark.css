@@ -1,0 +1,210 @@
+/* ================= DARK WORLD (TRIGGERED BY BALLOON) ================= */
+html[data-world='dark'] #sky {
+  background: #000000;
+}
+
+html[data-world='dark'] #nebula,
+html[data-world='dark'] #milky,
+html[data-world='dark'] #wisps,
+html[data-world='dark'] #shoot {
+  opacity: 0;
+}
+
+html[data-world='dark'] #stars {
+  opacity: 0.22;
+}
+
+html[data-world='dark'] #hero {
+  background: #000000;
+}
+
+/* Monochrome dark world (#000 / #fff / greys) for Earth, clouds, title, dark characters, and bomb */
+html[data-world='dark'] #earth img,
+html[data-world='dark'] .pc img {
+  filter: grayscale(100%) brightness(0.62) drop-shadow(0 6px 10px #000000);
+}
+
+html[data-world='dark'] #title {
+  opacity: 0.48;
+}
+
+html[data-world='dark'] #title img {
+  filter: grayscale(100%);
+}
+
+html[data-world='dark'] #milena-d img,
+html[data-world='dark'] #stella-d img,
+html[data-world='dark'] #bomb img {
+  filter: grayscale(100%) contrast(1.06) drop-shadow(0 6px 10px #000000);
+}
+
+/* Owner instruction: Andrej stays visible and NOT grayscale in dark world */
+html[data-world='dark'] #andrej-dark img {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+#bomb {
+  left: 55%;
+  top: 11%;
+  height: 27%;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+#bomb img {
+  height: 100%;
+  width: auto;
+}
+
+#bomb:focus-visible {
+  outline: 2px dashed #ffffff;
+  outline-offset: 6px;
+}
+
+.rain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rain img {
+  position: absolute;
+  top: -22%;
+  width: 38px;
+  opacity: 0.9;
+  filter: grayscale(100%) contrast(1.06);
+  animation: fall 6.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(-60px, 140vh, 0) rotate(18deg);
+  }
+}
+
+/* ================= DARK NARRATIVE (LETTER + SON'S DRAWING) ================= */
+#dark {
+  padding: clamp(72px, 11vw, 130px) max(20px, env(safe-area-inset-left, 0px))
+    clamp(80px, 12vw, 140px);
+  background: #000000;
+  color: #ffffff;
+}
+
+.narrative-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(56px, 10vw, 100px);
+}
+
+.letter-paper {
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  color: #111111;
+  padding: clamp(28px, 6vw, 68px) clamp(24px, 6vw, 64px);
+  border: 1px solid #e5e5e5;
+  box-shadow:
+    0 24px 72px rgba(255, 255, 255, 0.1),
+    0 2px 12px rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 420ms ease-out,
+    transform 420ms ease-out;
+}
+
+.letter-paper.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.letter-body {
+  font-family: var(--font-typewriter);
+  font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+  line-height: 1.75;
+  color: #111111;
+}
+
+.letter-paragraph {
+  margin: 0 0 1.25em;
+}
+
+.letter-paragraph:first-child {
+  margin-bottom: 1.75em;
+}
+
+.letter-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.son-drawing-stage {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 420ms ease-out,
+    transform 420ms ease-out;
+}
+
+.son-drawing-stage.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.son-drawing-door {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(10px, 2vw, 18px);
+  border: 1px solid #d4d4d4;
+  box-shadow: 0 20px 64px rgba(255, 255, 255, 0.09);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 280ms ease-out,
+    box-shadow 280ms ease-out;
+}
+
+.son-drawing-door:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 28px 80px rgba(255, 255, 255, 0.16);
+}
+
+.son-drawing-door:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 6px;
+}
+
+.son-drawing-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1509 / 1042;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-paper,
+  .son-drawing-stage {
+    opacity: 1;
+    transform: none;
+  }
+
+  .son-drawing-door:hover {
+    transform: none;
+  }
+
+  .rain {
+    display: none;
+  }
+}

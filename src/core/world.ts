@@ -17,7 +17,7 @@ export interface WorldStateMachine {
 
 /**
  * Creates a deterministic two-state world machine ('light' <-> 'dark').
- * Clicking the balloon triggers 'light' -> 'dark'; clicking the missile twice reverts 'dark' -> 'light'.
+ * Clicking the balloon triggers 'light' -> 'dark'; clicking the bomb twice reverts 'dark' -> 'light'.
  */
 export function createWorldStateMachine(
   initialWorld: World = CONFIG.initialWorld,
@@ -80,3 +80,14 @@ export function createWorldStateMachine(
 }
 
 export const worldMachine = createWorldStateMachine();
+
+export function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function onReducedMotionChange(callback: (reduced: boolean) => void): () => void {
+  const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const handler = (): void => callback(mql.matches);
+  mql.addEventListener('change', handler);
+  return () => mql.removeEventListener('change', handler);
+}
