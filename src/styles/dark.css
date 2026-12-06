@@ -98,7 +98,7 @@ html[data-world='dark'] #andrej-dark img {
 .dark-continue {
   display: block;
   width: max-content;
-  margin: clamp(28px, 5vw, 56px) auto 0;
+  margin: 0 auto clamp(48px, 8vw, 80px);
   padding: 11px 24px;
   border: 1px solid #ffffff;
   background: #000000;
@@ -107,6 +107,10 @@ html[data-world='dark'] #andrej-dark img {
   letter-spacing: 0.2em;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+.windows-stack--dark {
+  padding-bottom: clamp(24px, 4vw, 48px);
 }
 
 .dark-continue:hover {

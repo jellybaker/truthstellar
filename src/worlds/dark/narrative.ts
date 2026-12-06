@@ -57,7 +57,6 @@ export function mountDarkNarrative(container: HTMLElement): DarkNarrativeHandle 
 
   container.innerHTML = `
     <div id="dark" data-testid="dark-narrative" aria-label="Another timeline">
-      <a class="dark-continue" href="https://truthstellar9.wordpress.com/">Continue</a>
       <div class="windows-stack windows-stack--dark">
         ${buildWindowHtml({
           world: 'dark',
@@ -74,6 +73,7 @@ export function mountDarkNarrative(container: HTMLElement): DarkNarrativeHandle 
           ariaLabel: "Andrej's son's drawing",
         })}
       </div>
+      <a class="dark-continue" href="https://truthstellar9.wordpress.com/">Continue</a>
     </div>
   `;
 

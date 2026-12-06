@@ -46,18 +46,22 @@ img {
   flex-direction: column;
 }
 
-main {
+main,
+.site-footer {
   position: relative;
   background: transparent;
 }
 
-.page-cloud {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-  pointer-events: none;
-  user-select: none;
+.site-footer {
+  margin-top: auto;
+  padding: 40px max(20px, env(safe-area-inset-left, 0px))
+    calc(40px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+  font: 700 0.85rem var(--font-typewriter);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

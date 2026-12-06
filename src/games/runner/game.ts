@@ -55,14 +55,18 @@ export function step(s: RunnerState, dt: number): void {
     s.spawnIn = 1.72 / s.speed + Math.random() * 0.28;
   }
 
-  const vx = 310 * s.speed;
   for (let i = s.obstacles.length - 1; i >= 0; i -= 1) {
     const obstacle = s.obstacles[i];
-    obstacle.x -= vx * dt;
+    obstacle.x -= 310 * s.speed * (obstacle.type === 'plane' ? 1.12 : 1) * dt;
     const playerX = 220;
     const ground = 432;
+    const obstacleLift = obstacle.type === 'plane' ? planeLift(s, obstacle) : 0;
+    const obstacleBottom = ground - obstacleLift;
+    const obstacleTop = obstacleBottom - obstacle.height;
+    const playerTop = ground + s.playerY - 116;
+    const playerBottom = ground + s.playerY;
     if (obstacle.x < playerX + 38 && obstacle.x + obstacle.width > playerX - 30
-      && ground + s.playerY > ground - obstacle.height + 22) {
+      && playerBottom > obstacleTop + 6 && playerTop < obstacleBottom - 6) {
       s.screen = 'over';
       s.best = Math.max(s.best, s.score);
       saveBest(s.best);
@@ -178,7 +182,8 @@ function drawSelection(s: RunnerState): void {
 function drawObstacles(s: RunnerState): void {
   const c = s.ctx;
   for (const o of s.obstacles) {
-    c.save(); c.translate(o.x + o.width / 2, 432); c.rotate(o.rotation);
+    const lift = o.type === 'plane' ? planeLift(s, o) : 0;
+    c.save(); c.translate(o.x + o.width / 2, 432 - lift); c.rotate(o.rotation);
     if (o.type === 'plane') {
       c.save(); c.translate(4, 5); drawPaperPlaneShape(c, o.width, o.height, 'rgba(0,0,0,.4)'); c.restore();
       if (s.assets.plane) {
@@ -199,6 +204,10 @@ function drawObstacles(s: RunnerState): void {
     }
     c.restore();
   }
+}
+
+function planeLift(s: RunnerState, obstacle: { x: number }): number {
+  return 44 + (s.reducedMotion ? 0 : Math.sin(s.worldTime * 2.4 + obstacle.x * 0.012) * 4);
 }
 
 function drawPaperPlaneShape(c: CanvasRenderingContext2D, width: number, height: number, color: string): void {

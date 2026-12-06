@@ -6,7 +6,6 @@ import './styles/light.css';
 import './styles/dark.css';
 import { mountCursorGlow } from './components/CursorGlow.ts';
 import { prefersReducedMotion, worldMachine, type WorldState } from './core/world.ts';
-import { CONFIG } from './config.ts';
 import { registerFonts } from './styles/fonts.ts';
 import { mountDarkActors, preloadDarkAssets, type DarkHeroHandle } from './worlds/dark/hero.ts';
 import {
@@ -30,7 +29,7 @@ function mountApp(root: HTMLElement): void {
         <div data-light-hub></div>
         <div data-dark-narrative></div>
       </main>
-      <img class="page-cloud" src="${CONFIG.assets.fx.cloudForeground}" alt="" aria-hidden="true">
+      <footer class="site-footer">TruthStellar</footer>
     </div>
   `;
 
