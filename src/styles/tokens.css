@@ -10,6 +10,24 @@
   --paper: #f1efea;
   --void: #000000;
 
+  --sky-bg: #050b20;
+
+  --window-bg: #f6f3ec;
+  --window-border: #1a1528;
+  --window-fg: #1a1528;
+  --window-divider: rgba(26, 21, 40, 0.16);
+  --window-shadow:
+    0 20px 50px -18px rgba(26, 21, 40, 0.38),
+    0 4px 14px rgba(26, 21, 40, 0.14);
+  --window-dot-accent: #c1272d;
+  --window-dot-border: #1a1528;
+  --window-tilt-left: -0.6deg;
+  --window-tilt-right: 0.5deg;
+
+  /* Set to url('/assets/cursor/<file>') <hotx> <hoty>, auto when cursor asset exists */
+  --cursor-default: auto;
+  --cursor-pointer: pointer;
+
   --motion-duration: 280ms;
   --motion-ease: ease-out;
 }
@@ -19,6 +37,26 @@ html[data-world='dark'] {
   --fg-primary: #ffffff;
   --fg-muted: #a3a3a3;
   --border-subtle: #262626;
+
+  --sky-bg: #000000;
+
+  --window-bg: #0a0a0a;
+  --window-border: #ffffff;
+  --window-fg: #ffffff;
+  --window-divider: rgba(255, 255, 255, 0.22);
+  --window-shadow: 0 24px 60px -18px rgba(255, 255, 255, 0.12);
+  --window-dot-accent: transparent;
+  --window-dot-border: #ffffff;
+
+  --cursor-default: auto;
+  --cursor-pointer: pointer;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --window-tilt-left: -0.35deg;
+    --window-tilt-right: 0.35deg;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

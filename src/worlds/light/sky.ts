@@ -62,10 +62,10 @@ export function buildSkyHtml(): string {
   `;
 }
 
-export function mountSky(heroEl: HTMLElement): SkyController {
-  const starCanvas = heroEl.querySelector<HTMLCanvasElement>('#stars');
-  const shootCanvas = heroEl.querySelector<HTMLCanvasElement>('#shoot');
-  const wispsWrap = heroEl.querySelector<HTMLElement>('#wisps');
+export function mountSky(skyEl: HTMLElement, heroEl: HTMLElement): SkyController {
+  const starCanvas = skyEl.querySelector<HTMLCanvasElement>('#stars');
+  const shootCanvas = skyEl.querySelector<HTMLCanvasElement>('#shoot');
+  const wispsWrap = skyEl.querySelector<HTMLElement>('#wisps');
 
   if (!starCanvas || !shootCanvas || !wispsWrap) {
     return {
@@ -141,8 +141,8 @@ export function mountSky(heroEl: HTMLElement): SkyController {
 
   const resize = (): void => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = heroEl.clientWidth;
-    height = heroEl.clientHeight;
+    width = skyEl.clientWidth || window.innerWidth;
+    height = skyEl.clientHeight || window.innerHeight;
     for (const c of [starCanvas, shootCanvas]) {
       c.width = Math.max(1, Math.round(width * dpr));
       c.height = Math.max(1, Math.round(height * dpr));
@@ -285,7 +285,7 @@ export function mountSky(heroEl: HTMLElement): SkyController {
       }
     }
 
-    if (!reducedMotion && scr < window.innerHeight * 1.2) {
+    if (!reducedMotion) {
       rafId = window.requestAnimationFrame(loop);
     } else {
       running = false;

@@ -16,14 +16,6 @@ export function buildSharedHeroShellHtml(): string {
   const { fx, scene, brand } = CONFIG.assets;
   return `
     <header id="hero" aria-label="TruthStellar">
-      <div id="sky" aria-hidden="true">
-        <div id="nebula"></div>
-        <div id="milky"></div>
-        <canvas id="stars"></canvas>
-        <canvas id="shoot"></canvas>
-        <div id="wisps"></div>
-      </div>
-
       <div class="scene" id="scene">
         <div class="px pc" data-d="10" style="left:59%;top:7%;width:28.5%">
           <div class="drift hold" style="--dl:.9s"><img src="${fx.paperCloud2}" alt=""></div>

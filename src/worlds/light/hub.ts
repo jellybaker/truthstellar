@@ -1,3 +1,4 @@
+import { buildWindowHtml, observeWindowEntrances } from '../../components/Window.ts';
 import { CONFIG } from '../../config.ts';
 import type { MiniGameModule } from '../../games/types.ts';
 
@@ -61,40 +62,57 @@ function buildGameCardsHtml(): string {
  * empty game slots ("Endless Runner", "Constellation Snake").
  */
 export function mountLightHub(container: HTMLElement): LightHubHandle {
-  container.innerHTML = `
-    <section class="sec light-only" id="story">
-      <div class="wrap">
-        <p class="eyebrow">Story pages</p>
-        <h2>Comics</h2>
-        <p class="lede">
-          A star hears the children wishing for the war to end, and spends her one wish turning time back. Read it page by page.
-        </p>
-        <div class="book">
-          <button class="cover" id="openComic" type="button" data-testid="open-comic-cover" aria-label="Open the comic">
-            <span class="skyc"></span>
-            <img class="wm" src="${CONFIG.assets.brand.titleText}" alt="">
-            <img src="${CONFIG.assets.scene.earth}" alt="">
-          </button>
-          <div>
-            <p class="eyebrow">Chapter one</p>
-            <p class="lede" style="margin-bottom:22px">
-              Ten pages of paper, pencil and crayon. Turn them with the arrow keys or the buttons.
-            </p>
-            <button class="btn" id="openComic2" type="button" data-testid="open-comic-btn">Read the comic</button>
-          </div>
+  const comicsHtml = `
+    <div class="sec light-only" id="story">
+      <p class="eyebrow">Story pages</p>
+      <h2>Comics</h2>
+      <p class="lede">
+        A star hears the children wishing for the war to end, and spends her one wish turning time back. Read it page by page.
+      </p>
+      <div class="book">
+        <button class="cover" id="openComic" type="button" data-testid="open-comic-cover" aria-label="Open the comic">
+          <span class="skyc"></span>
+          <img class="wm" src="${CONFIG.assets.brand.titleText}" alt="">
+          <img src="${CONFIG.assets.scene.earth}" alt="">
+        </button>
+        <div>
+          <p class="eyebrow">Chapter one</p>
+          <p class="lede" style="margin-bottom:22px">
+            Ten pages of paper, pencil and crayon. Turn them with the arrow keys or the buttons.
+          </p>
+          <button class="btn" id="openComic2" type="button" data-testid="open-comic-btn">Read the comic</button>
         </div>
       </div>
-    </section>
+    </div>
+  `;
 
-    <section class="sec light-only" id="games" style="padding-top:0">
-      <div class="wrap">
-        <p class="eyebrow">Interactive</p>
-        <h2>Mini-Games</h2>
-        <div class="cards" data-testid="games-grid">
-          ${buildGameCardsHtml()}
-        </div>
+  const gamesHtml = `
+    <div class="sec light-only" id="games">
+      <p class="eyebrow">Interactive</p>
+      <h2>Mini-Games</h2>
+      <div class="cards" data-testid="games-grid">
+        ${buildGameCardsHtml()}
       </div>
-    </section>
+    </div>
+  `;
+
+  container.innerHTML = `
+    <div class="windows-stack">
+      ${buildWindowHtml({
+        world: 'light',
+        title: 'COMICS',
+        tilt: 'left',
+        contentHtml: comicsHtml,
+        ariaLabel: 'Comics',
+      })}
+      ${buildWindowHtml({
+        world: 'light',
+        title: 'MINI_GAMES',
+        tilt: 'right',
+        contentHtml: gamesHtml,
+        ariaLabel: 'Mini-Games',
+      })}
+    </div>
 
     <div id="viewer" role="dialog" aria-modal="true" aria-label="Comic reader" data-testid="comic-reader">
       <div class="vbox">
@@ -211,6 +229,7 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
   vpage?.addEventListener('pointerup', onPointerUp);
   window.addEventListener('keydown', onKeyDown);
 
+  const stopWindowObserver = observeWindowEntrances(container);
   const loadedModules = new Map<string, MiniGameModule>();
   const loadingIds = new Set<string>();
   let observer: IntersectionObserver | null = null;
@@ -285,6 +304,7 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
       vpage?.removeEventListener('pointerdown', onPointerDown);
       vpage?.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('keydown', onKeyDown);
+      stopWindowObserver();
       observer?.disconnect();
       observer = null;
       for (const mod of loadedModules.values()) {

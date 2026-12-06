@@ -53,10 +53,8 @@ export function mountDarkActors(
       </div>
     </div>
     <button
-      class="px"
       id="bomb"
       type="button"
-      data-d="20"
       data-testid="bomb-trigger"
       aria-label="Click the missile twice to return to the light world"
     >

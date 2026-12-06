@@ -1,22 +1,23 @@
 /* ================= HERO (LIVING SKY + PAPER DIORAMA) ================= */
 #hero {
   position: relative;
+  z-index: 2;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
-  background: #060d24;
-  isolation: isolate;
+  background: transparent;
 }
 
 #sky {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
+  pointer-events: none;
   overflow: hidden;
-  background: #050b20;
+  background: var(--sky-bg);
   transition: background 1s;
 }
 
@@ -277,7 +278,7 @@
   left: 55.3%;
   top: 13%;
   height: 25%;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   background: none;
   border: 0;
   padding: 0;
@@ -331,14 +332,9 @@
 }
 
 /* ================= LIGHT HUB (COMICS + MINI-GAMES) ================= */
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding-inline: max(20px, env(safe-area-inset-left, 0px));
-}
-
-section.sec {
-  padding-block: clamp(64px, 10vw, 120px);
+.sec {
+  padding-block: 0;
+  background: transparent;
 }
 
 .eyebrow {
@@ -384,7 +380,7 @@ section.sec {
   overflow: hidden;
   transform: rotate(-1.5deg);
   box-shadow: 0 10px 24px -10px rgba(40, 30, 80, 0.5);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   padding: 0;
 }
 
@@ -419,7 +415,7 @@ section.sec {
   border: 1.5px solid var(--fg-primary);
   border-radius: 3px;
   padding: 12px 20px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: transform 0.15s, background 0.15s, color 0.15s;
 }
 

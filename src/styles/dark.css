@@ -1,6 +1,6 @@
 /* ================= DARK WORLD (TRIGGERED BY BALLOON) ================= */
 html[data-world='dark'] #sky {
-  background: #000000;
+  background: var(--sky-bg);
 }
 
 html[data-world='dark'] #nebula,
@@ -15,7 +15,7 @@ html[data-world='dark'] #stars {
 }
 
 html[data-world='dark'] #hero {
-  background: #000000;
+  background: transparent;
 }
 
 /* Monochrome dark world (#000 / #fff / greys) for Earth, clouds, title, dark characters, and bomb */
@@ -44,10 +44,13 @@ html[data-world='dark'] #andrej-dark img {
 }
 
 #bomb {
+  position: fixed;
   left: 55%;
   top: 11%;
-  height: 27%;
-  cursor: pointer;
+  height: 27vh;
+  height: 27svh;
+  z-index: 20;
+  cursor: var(--cursor-pointer);
   background: none;
   border: 0;
   padding: 0;
@@ -88,41 +91,16 @@ html[data-world='dark'] #andrej-dark img {
 
 /* ================= DARK NARRATIVE (LETTER + SON'S DRAWING) ================= */
 #dark {
-  padding: clamp(72px, 11vw, 130px) max(20px, env(safe-area-inset-left, 0px))
-    clamp(80px, 12vw, 140px);
-  background: #000000;
-  color: #ffffff;
-}
-
-.narrative-inner {
-  max-width: 760px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(56px, 10vw, 100px);
+  background: transparent;
+  color: var(--fg-primary);
 }
 
 .letter-paper {
   width: 100%;
-  max-width: 720px;
   background: #ffffff;
   color: #111111;
-  padding: clamp(28px, 6vw, 68px) clamp(24px, 6vw, 64px);
+  padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 52px);
   border: 1px solid #e5e5e5;
-  box-shadow:
-    0 24px 72px rgba(255, 255, 255, 0.1),
-    0 2px 12px rgba(255, 255, 255, 0.08);
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition:
-    opacity 420ms ease-out,
-    transform 420ms ease-out;
-}
-
-.letter-paper.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 .letter-body {
@@ -146,19 +124,8 @@ html[data-world='dark'] #andrej-dark img {
 
 .son-drawing-stage {
   width: 100%;
-  max-width: 640px;
   display: flex;
   justify-content: center;
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition:
-    opacity 420ms ease-out,
-    transform 420ms ease-out;
-}
-
-.son-drawing-stage.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 .son-drawing-door {
@@ -167,17 +134,13 @@ html[data-world='dark'] #andrej-dark img {
   background: #ffffff;
   padding: clamp(10px, 2vw, 18px);
   border: 1px solid #d4d4d4;
-  box-shadow: 0 20px 64px rgba(255, 255, 255, 0.09);
   text-decoration: none;
-  cursor: pointer;
-  transition:
-    transform 280ms ease-out,
-    box-shadow 280ms ease-out;
+  cursor: var(--cursor-pointer);
+  transition: transform 280ms ease-out;
 }
 
 .son-drawing-door:hover {
   transform: translate3d(0, -4px, 0);
-  box-shadow: 0 28px 80px rgba(255, 255, 255, 0.16);
 }
 
 .son-drawing-door:focus-visible {
@@ -194,12 +157,6 @@ html[data-world='dark'] #andrej-dark img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter-paper,
-  .son-drawing-stage {
-    opacity: 1;
-    transform: none;
-  }
-
   .son-drawing-door:hover {
     transform: none;
   }

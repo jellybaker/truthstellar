@@ -1,5 +1,6 @@
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/window.css';
 import './styles/light.css';
 import './styles/dark.css';
 import { prefersReducedMotion, worldMachine, type WorldState } from './core/world.ts';
@@ -15,11 +16,12 @@ import {
   type LightHeroHandle,
 } from './worlds/light/hero.ts';
 import { mountLightHub, type LightHubHandle } from './worlds/light/hub.ts';
-import { mountSky } from './worlds/light/sky.ts';
+import { buildSkyHtml, mountSky } from './worlds/light/sky.ts';
 
 function mountApp(root: HTMLElement): void {
   root.innerHTML = `
     <div class="site-shell">
+      ${buildSkyHtml()}
       ${buildSharedHeroShellHtml()}
       <main>
         <div data-light-hub></div>
@@ -29,17 +31,18 @@ function mountApp(root: HTMLElement): void {
     </div>
   `;
 
+  const skyEl = root.querySelector<HTMLElement>('#sky');
   const heroEl = root.querySelector<HTMLElement>('#hero');
   const actorsMount = root.querySelector<HTMLElement>('[data-world-actors]');
   const rainMount = root.querySelector<HTMLElement>('[data-dark-rain]');
   const hubMount = root.querySelector<HTMLElement>('[data-light-hub]');
   const narrativeMount = root.querySelector<HTMLElement>('[data-dark-narrative]');
 
-  if (!heroEl || !actorsMount || !rainMount || !hubMount || !narrativeMount) {
+  if (!skyEl || !heroEl || !actorsMount || !rainMount || !hubMount || !narrativeMount) {
     return;
   }
 
-  const sky = mountSky(heroEl);
+  const sky = mountSky(skyEl, heroEl);
 
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {

@@ -1,5 +1,5 @@
+import { buildWindowHtml, observeWindowEntrances } from '../../components/Window.ts';
 import { CONFIG } from '../../config.ts';
-import { prefersReducedMotion } from '../../core/world.ts';
 
 export interface DarkNarrativeHandle {
   destroy: () => void;
@@ -28,38 +28,55 @@ function renderLetterParagraphs(target: HTMLElement, rawText: string): void {
 export function mountDarkNarrative(container: HTMLElement): DarkNarrativeHandle {
   let destroyed = false;
 
-  container.innerHTML = `
-    <section id="dark" data-testid="dark-narrative" aria-label="Another timeline">
-      <div class="narrative-inner">
-        <article class="letter-paper" data-testid="letter-paper" aria-label="Letter from Andrej to Milena">
-          <div class="letter-body" data-testid="letter-body"></div>
-        </article>
-
-        <div class="son-drawing-stage" data-testid="son-drawing-stage">
-          <a
-            class="son-drawing-door"
-            data-testid="son-drawing-link"
-            href="${CONFIG.arcweaveUrl}"
-            aria-label="Andrej's son's drawing — continue in the visual novel"
-          >
-            <img
-              class="son-drawing-img"
-              src="${CONFIG.assets.narrative.sonDrawing}"
-              alt="Hand-drawn picture of Milena, Stella, and Andrej by Andrej's son"
-              width="1509"
-              height="1042"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        </div>
-      </div>
-    </section>
+  const letterHtml = `
+    <article class="letter-paper" data-testid="letter-paper" aria-label="Letter from Andrej to Milena">
+      <div class="letter-body" data-testid="letter-body"></div>
+    </article>
   `;
 
-  const letterPaper = container.querySelector<HTMLElement>('[data-testid="letter-paper"]');
+  const drawingHtml = `
+    <div class="son-drawing-stage" data-testid="son-drawing-stage">
+      <a
+        class="son-drawing-door"
+        data-testid="son-drawing-link"
+        href="${CONFIG.arcweaveUrl}"
+        aria-label="Andrej's son's drawing — continue in the visual novel"
+      >
+        <img
+          class="son-drawing-img"
+          src="${CONFIG.assets.narrative.sonDrawing}"
+          alt="Hand-drawn picture of Milena, Stella, and Andrej by Andrej's son"
+          width="1509"
+          height="1042"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    </div>
+  `;
+
+  container.innerHTML = `
+    <div id="dark" data-testid="dark-narrative" aria-label="Another timeline">
+      <div class="windows-stack windows-stack--dark">
+        ${buildWindowHtml({
+          world: 'dark',
+          title: 'LETTER.TXT',
+          tilt: 'left',
+          contentHtml: letterHtml,
+          ariaLabel: 'Letter from Andrej to Milena',
+        })}
+        ${buildWindowHtml({
+          world: 'dark',
+          title: 'DRAWING',
+          tilt: 'right',
+          contentHtml: drawingHtml,
+          ariaLabel: "Andrej's son's drawing",
+        })}
+      </div>
+    </div>
+  `;
+
   const letterBody = container.querySelector<HTMLElement>('[data-testid="letter-body"]');
-  const drawingStage = container.querySelector<HTMLElement>('[data-testid="son-drawing-stage"]');
 
   void fetch(CONFIG.assets.narrative.letter)
     .then((res) => {
@@ -77,31 +94,12 @@ export function mountDarkNarrative(container: HTMLElement): DarkNarrativeHandle 
       // Never invent fallback story text.
     });
 
-  let observer: IntersectionObserver | null = null;
-  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-    letterPaper?.classList.add('is-visible');
-    drawingStage?.classList.add('is-visible');
-  } else {
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer?.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.05 },
-    );
-    if (letterPaper) observer.observe(letterPaper);
-    if (drawingStage) observer.observe(drawingStage);
-  }
+  const stopWindowObserver = observeWindowEntrances(container);
 
   return {
     destroy: () => {
       destroyed = true;
-      observer?.disconnect();
-      observer = null;
+      stopWindowObserver();
       container.innerHTML = '';
     },
   };
