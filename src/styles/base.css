@@ -54,22 +54,21 @@ main,
 
 .site-footer {
   margin-top: auto;
-  padding: 0 max(20px, env(safe-area-inset-left, 0px))
+  padding: 40px max(20px, env(safe-area-inset-left, 0px))
     calc(40px + env(safe-area-inset-bottom, 0px));
   text-align: center;
+  border-top: 1px solid var(--border-subtle);
   font: 700 0.85rem var(--font-typewriter);
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--fg-muted);
 }
 
-.site-footer__cloud {
+.page-cloud {
   display: block;
-  width: calc(100% + 2 * max(20px, env(safe-area-inset-left, 0px)));
-  height: clamp(110px, 22vw, 250px);
-  margin: 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px))) -34px;
-  object-fit: cover;
-  object-position: center bottom;
+  width: min(100%, 1207px);
+  height: auto;
+  margin-inline: auto;
   pointer-events: none;
   user-select: none;
 }

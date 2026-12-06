@@ -21,6 +21,11 @@ export function confirmSelection(s: RunnerState): void {
   s.threads.forEach((p) => { p.x = 0; p.y = 0; p.vx = 0; p.vy = 0; });
 }
 
+export function returnToSelection(s: RunnerState): void {
+  s.selected = characters.indexOf(s.character);
+  s.screen = 'select';
+}
+
 export function jump(s: RunnerState): void {
   if (s.screen !== 'playing' || s.playerY < -1) return;
   s.playerVY = -720;
@@ -116,8 +121,25 @@ export function draw(s: RunnerState): void {
     drawHandsAndThreads(s);
     drawPlayer(s);
     drawHud(s);
-    if (s.screen === 'over') drawCentered(s, 'RUN OVER', 'Press Space / Tap to restart');
+    if (s.screen === 'over') drawGameOver(s);
   }
+}
+
+function drawGameOver(s: RunnerState): void {
+  const c = s.ctx;
+  c.fillStyle = 'rgba(0,0,0,.62)'; c.fillRect(0, 0, W, H);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = CREAM;
+  c.font = `bold 36px ${s.fontFamily}`; c.fillText('RUN OVER', W / 2, 190);
+  c.font = `20px ${s.fontFamily}`; c.fillText(`SCORE  ${s.score}     BEST  ${s.best}`, W / 2, 236);
+
+  c.lineWidth = 2; c.strokeStyle = CREAM; c.fillStyle = 'rgba(246,243,236,.12)';
+  c.fillRect(142, 284, 300, 86); c.strokeRect(142, 284, 300, 86);
+  c.fillRect(518, 284, 300, 86); c.strokeRect(518, 284, 300, 86);
+  c.fillStyle = CREAM; c.font = `bold 18px ${s.fontFamily}`;
+  c.fillText('RESTART', 292, 313);
+  c.font = `16px ${s.fontFamily}`; c.fillText('Space / Tap left', 292, 342);
+  c.font = `bold 18px ${s.fontFamily}`; c.fillText('CHOOSE CHARACTER', 668, 313);
+  c.font = `16px ${s.fontFamily}`; c.fillText('C / Tap right', 668, 342);
 }
 
 function drawCentered(s: RunnerState, title: string, sub: string): void {

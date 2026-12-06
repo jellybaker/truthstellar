@@ -22,13 +22,6 @@ const GAME_SLOTS: readonly GameSlotSpec[] = [
     icon: CONFIG.assets.characters.stellaLight,
     load: () => import('../../games/runner/index.ts'),
   },
-  {
-    id: 'constellation-snake',
-    title: 'Constellation Snake',
-    description: 'A small star drifts through the night, gathering stars from every galaxy.',
-    icon: CONFIG.assets.brand.titleStar,
-    load: () => import('../../games/constellationSnake.ts'),
-  },
 ];
 
 function comicPath(pageNumber: number): string {
@@ -48,9 +41,8 @@ function buildGameCardsHtml(): string {
         <div
           class="game-slot"
           data-game-slot="${slot.id}"
-          aria-label="${slot.title} — coming soon"
+          aria-label="${slot.title} game"
         ></div>
-        <span class="badge">Coming soon</span>
       </article>
     `,
   ).join('');
@@ -58,8 +50,8 @@ function buildGameCardsHtml(): string {
 
 /**
  * Mounts the M3 Light Hub matching the prototype front-page book-cover launcher
- * (opening the 10-page comic-01..10.webp modal reader) and two lazy-loaded
- * empty game slots ("Endless Runner", "Constellation Snake").
+ * (opening the 10-page comic-01..10.webp modal reader) and the lazy-loaded
+ * Endless Runner game.
  */
 export function mountLightHub(container: HTMLElement): LightHubHandle {
   const comicsHtml = `
@@ -71,9 +63,7 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
       </p>
       <div class="book">
         <button class="cover" id="openComic" type="button" data-testid="open-comic-cover" aria-label="Open the comic">
-          <span class="skyc"></span>
-          <img class="wm" src="${CONFIG.assets.brand.titleText}" alt="">
-          <img src="${CONFIG.assets.scene.earth}" alt="">
+          <img class="comic-preview" src="${comicPath(1)}" alt="TruthStellar comic, page 1" width="838" height="1190" loading="lazy" decoding="async">
         </button>
         <div>
           <p class="eyebrow">Chapter one</p>

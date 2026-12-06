@@ -1,5 +1,5 @@
 import { preloadAssets } from './assets';
-import { changeSelection, chooseAt, confirmSelection, createThreads, draw, jump, readBest, startSelection, step } from './game';
+import { changeSelection, chooseAt, confirmSelection, createThreads, draw, jump, readBest, returnToSelection, startSelection, step } from './game';
 import type { RunnerAssets, RunnerState } from './types';
 
 export const meta = {
@@ -13,7 +13,7 @@ let active: RunnerState | null = null;
 export function mount(el: HTMLElement): void {
   if (active) unmount();
   const canvas = document.createElement('canvas');
-  canvas.setAttribute('aria-label', 'Endless Runner game. Press Space or tap to start.');
+  canvas.setAttribute('aria-label', 'Endless Runner game. At game over, press C or tap the right side to choose another character.');
   canvas.tabIndex = 0;
   canvas.style.display = 'block'; canvas.style.width = '100%'; canvas.style.height = 'auto';
   canvas.style.aspectRatio = '16 / 9'; canvas.style.outline = 'none';
@@ -51,6 +51,8 @@ export function mount(el: HTMLElement): void {
       if (state.screen === 'start') startSelection(state);
       else if (state.screen === 'select' || state.screen === 'over') confirmSelection(state);
       else jump(state);
+    } else if (state.screen === 'over' && e.code === 'KeyC') {
+      e.preventDefault(); returnToSelection(state);
     } else if (state.screen === 'select' && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) {
       e.preventDefault(); changeSelection(state, e.code === 'ArrowLeft' ? -1 : 1);
     } else return;
@@ -70,7 +72,10 @@ export function mount(el: HTMLElement): void {
     pointerDown = true;
     canvas.setPointerCapture(e.pointerId);
     if (state.screen === 'start') startSelection(state);
-    else if (state.screen === 'over') confirmSelection(state);
+    else if (state.screen === 'over') {
+      if (pointerStartX >= 480) returnToSelection(state);
+      else confirmSelection(state);
+    }
     else if (state.screen === 'select') { /* resolve tap or swipe on pointerup */ }
     else if (state.screen === 'playing') jump(state);
     paint(state);
