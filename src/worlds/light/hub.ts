@@ -20,7 +20,7 @@ const GAME_SLOTS: readonly GameSlotSpec[] = [
     title: 'Endless Runner',
     description: 'Stella races across the rooftops, leaping over buildings and trees.',
     icon: CONFIG.assets.characters.stellaLight,
-    load: () => import('../../games/endlessRunner.ts'),
+    load: () => import('../../games/runner/index.ts'),
   },
   {
     id: 'constellation-snake',
