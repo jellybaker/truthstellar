@@ -61,7 +61,7 @@ main,
   font: 700 0.85rem var(--font-typewriter);
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: var(--fg-muted);
+  color: var(--footer-fg);
 }
 
 @media (prefers-reduced-motion: reduce) {
