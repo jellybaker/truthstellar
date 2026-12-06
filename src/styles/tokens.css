@@ -24,8 +24,10 @@
   --window-tilt-left: 0deg;
   --window-tilt-right: 0deg;
   --tape-color: rgba(202, 168, 111, 0.72);
-  --tape-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  --tape-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
   --tape-fade-duration: 300ms;
+  --loader-cloud-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  --loader-glow: rgba(255, 248, 232, 1);
   --loader-slide-duration: 1800ms;
   --loader-fade-duration: 300ms;
   --loader-bob-duration: 3200ms;

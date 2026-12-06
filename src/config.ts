@@ -1,5 +1,45 @@
 export type World = 'light' | 'dark';
 
+export const TAPE_CORNERS: readonly ('tl' | 'tr' | 'bl' | 'br')[] = ['tl', 'tr'];
+export const TAPE_LAYOUT = {
+  mobileBreakpointPx: 640,
+  mobileWidthPx: 120,
+  desktopWidthPx: 190,
+  horizontalInsetPx: 30,
+  overlapOffsetPx: 20,
+  windowAngleStepDeg: 5,
+  windowAngleMaxDeg: 6,
+  topLeftAngleDeg: -38,
+  topRightAngleDeg: 38,
+  secondTopLeftAngleDeg: -14,
+  secondTopRightAngleDeg: 14,
+  bottomLeftAngleDeg: -38,
+  bottomRightAngleDeg: 38,
+  settleDeg: 3,
+  fadeDelayMs: 720,
+  fadeDurationMs: 300,
+  settleDurationMs: 400,
+} as const;
+
+export const LOADER_REVEAL = {
+  order: ['top', 'left', 'right', 'bottom'] as const,
+  bankStaggerMs: 450,
+  bankDurationMs: 1600,
+  outboundViewportPercent: 120,
+  anticipationPx: 14,
+  rotationDeg: [3, -3, 3, -3] as const,
+  scaleEnd: 1.06,
+  heroStartScale: 1.05,
+  heroStartOpacity: 0.6,
+  heroDurationMs: 2400,
+  glowDurationMs: 850,
+  glowPeakOpacity: 0.5,
+  glowPeakAt: 0.5,
+  idleDurationMs: [5000, 6000, 7000, 8000] as const,
+  idlePhaseMs: [0, -1250, -3000, -5250] as const,
+  idleDriftPx: [8, 10, 6, 12] as const,
+} as const;
+
 const BASE_URL = import.meta.env.BASE_URL;
 const asset = (path: string): string => `${BASE_URL}assets/${path}`;
 
@@ -82,7 +122,7 @@ export const CONFIG: SiteConfig = {
     border: '#333333',
   },
   comicsCount: 10,
-  loaderTiming: { minWaitMs: 2000, hardCapMs: 8000, slideMs: 1800, fadeMs: 300 },
+  loaderTiming: { minWaitMs: 2000, hardCapMs: 8000, slideMs: 1600, fadeMs: 400 },
   arcweaveUrl: 'https://arcweave.com/app/project/YR6RDLQmlV/play',
   assets: {
     scene: {
