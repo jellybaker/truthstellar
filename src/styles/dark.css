@@ -44,11 +44,10 @@ html[data-world='dark'] #andrej-dark img {
 }
 
 #bomb {
-  position: fixed;
+  position: absolute;
   left: 55%;
   top: 11%;
-  height: 27vh;
-  height: 27svh;
+  height: 27%;
   z-index: 20;
   cursor: var(--cursor-pointer);
   background: none;
