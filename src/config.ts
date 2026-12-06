@@ -40,6 +40,17 @@ export const LOADER_REVEAL = {
   idleDriftPx: [8, 10, 6, 12] as const,
 } as const;
 
+export const HERO_INTRO = {
+  paperCloudDelaysSec: [0, 0.12, 0.24, 0.36, 0.48] as const,
+  earthDelaySec: 0.7,
+  stellaDelaySec: 1.25,
+  milenaDelaySec: 1.5,
+  andrejDelaySec: 1.75,
+  balloonDelaySec: 2.1,
+  titleWipeDelaySec: 2.4,
+  titleStarDelaySec: 2.7,
+} as const;
+
 const BASE_URL = import.meta.env.BASE_URL;
 const asset = (path: string): string => `${BASE_URL}assets/${path}`;
 

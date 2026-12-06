@@ -101,7 +101,6 @@ export function mountCloudLoader(onReveal: () => void): void {
       window.setTimeout(() => {
         const animation = animateBank(name, index);
         if (index === 1) {
-          onReveal();
           glow.animate(
             [
               { opacity: 0, offset: 0 },
@@ -115,8 +114,18 @@ export function mountCloudLoader(onReveal: () => void): void {
       }, index * LOADER_REVEAL.bankStaggerMs);
     });
     window.setTimeout(() => {
-      if (lastAnimation) void lastAnimation.finished.then(removeOverlay, removeOverlay);
-      else removeOverlay();
+      if (lastAnimation) {
+        void lastAnimation.finished.then(() => {
+          onReveal();
+          removeOverlay();
+        }, () => {
+          onReveal();
+          removeOverlay();
+        });
+      } else {
+        onReveal();
+        removeOverlay();
+      }
     }, (order.length - 1) * LOADER_REVEAL.bankStaggerMs + LOADER_REVEAL.bankDurationMs);
   };
 
@@ -152,6 +161,7 @@ export function mountCloudLoader(onReveal: () => void): void {
       CONFIG.assets.props.balloon,
       CONFIG.assets.brand.titleText,
       CONFIG.assets.brand.titleStar,
+      ...CONFIG.assets.fx.fogs,
     ];
     await waitForImages(heroUrls);
     const remaining = Math.max(0, CONFIG.loaderTiming.minWaitMs - (performance.now() - startedAt));

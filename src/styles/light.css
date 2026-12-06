@@ -205,7 +205,7 @@
 }
 
 .go #title .t {
-  animation: wipe 2s steps(14, end) 0.3s forwards;
+  animation: wipe 2s steps(14, end) var(--title-wipe-delay, 2.4s) forwards;
 }
 
 @keyframes wipe {

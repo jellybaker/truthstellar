@@ -1,4 +1,4 @@
-import { CONFIG } from '../../config.ts';
+import { CONFIG, HERO_INTRO } from '../../config.ts';
 
 export interface HeroStageShell {
   heroEl: HTMLElement;
@@ -18,23 +18,23 @@ export function buildSharedHeroShellHtml(): string {
     <header id="hero" aria-label="TruthStellar">
       <div class="scene" id="scene">
         <div class="px pc" data-d="10" style="left:59%;top:7%;width:28.5%">
-          <div class="drift hold" style="--dl:.9s"><img src="${fx.paperCloud2}" alt=""></div>
+          <div class="drift hold" style="--dl:${HERO_INTRO.paperCloudDelaysSec[0]}s"><img src="${fx.paperCloud2}" alt=""></div>
         </div>
         <div class="px pc" data-d="16" style="left:72%;top:33%;width:25%">
-          <div class="drift r hold" style="--dl:1.1s"><img src="${fx.paperCloud2}" alt=""></div>
+          <div class="drift r hold" style="--dl:${HERO_INTRO.paperCloudDelaysSec[1]}s"><img src="${fx.paperCloud2}" alt=""></div>
         </div>
         <div class="px pc" data-d="8" style="left:10.5%;top:21%;width:12%">
-          <div class="drift hold" style="--dl:1.2s"><img src="${fx.paperCloud1}" alt=""></div>
+          <div class="drift hold" style="--dl:${HERO_INTRO.paperCloudDelaysSec[2]}s"><img src="${fx.paperCloud1}" alt=""></div>
         </div>
         <div class="px pc" data-d="14" style="left:3.5%;top:46%;width:14%">
-          <div class="drift r hold" style="--dl:1.3s"><img src="${fx.paperCloud3}" alt=""></div>
+          <div class="drift r hold" style="--dl:${HERO_INTRO.paperCloudDelaysSec[3]}s"><img src="${fx.paperCloud3}" alt=""></div>
         </div>
         <div class="px pc" data-d="7" style="left:31%;top:25%;width:10%">
-          <div class="drift hold" style="--dl:1.4s"><img src="${fx.paperCloud3}" alt=""></div>
+          <div class="drift hold" style="--dl:${HERO_INTRO.paperCloudDelaysSec[4]}s"><img src="${fx.paperCloud3}" alt=""></div>
         </div>
 
         <div class="px" id="earth" data-d="5">
-          <div class="hold" style="--dl:1.5s">
+          <div class="hold" style="--dl:${HERO_INTRO.earthDelaySec}s">
             <img src="${scene.earth}" alt="A paper cut-out Earth with houses and fir trees, resting on a cloud">
           </div>
         </div>
@@ -42,9 +42,9 @@ export function buildSharedHeroShellHtml(): string {
         <div data-dark-rain></div>
         <div data-world-actors></div>
 
-        <div class="px" id="title" data-d="22">
+        <div class="px" id="title" data-d="22" style="--title-wipe-delay:${HERO_INTRO.titleWipeDelaySec}s">
           <img class="t" src="${brand.titleText}" alt="truthstellar">
-          <div id="tstar" class="hold twinkle" style="--dl:2.3s">
+          <div id="tstar" class="hold twinkle" style="--dl:${HERO_INTRO.titleStarDelaySec}s">
             <img src="${brand.titleStar}" alt="">
           </div>
         </div>
@@ -67,17 +67,17 @@ export function mountLightActors(
 
   actorsMount.innerHTML = `
     <div class="px ch lt" id="milena" data-d="12">
-      <div class="hold bob s" style="--dl:2.1s;height:100%">
+      <div class="hold bob s" style="--dl:${HERO_INTRO.milenaDelaySec}s;height:100%">
         <img src="${characters.milenaLight}" alt="Milena">
       </div>
     </div>
     <div class="px ch lt" id="andrej" data-d="12">
-      <div class="hold bob s" style="--dl:2.3s;height:100%">
+      <div class="hold bob s" style="--dl:${HERO_INTRO.andrejDelaySec}s;height:100%">
         <img src="${characters.andrejLight}" alt="Andrej">
       </div>
     </div>
     <div class="px ch lt" id="stella" data-d="14">
-      <div class="hold bob" style="--dl:.15s;height:100%">
+      <div class="hold bob" style="--dl:${HERO_INTRO.stellaDelaySec}s;height:100%">
         <img src="${characters.stellaLight}" alt="Stella" loading="eager" fetchpriority="high" decoding="async">
       </div>
     </div>
@@ -89,7 +89,7 @@ export function mountLightActors(
       data-testid="balloon-trigger"
       aria-label="The red balloon"
     >
-      <span class="hold bob f" style="--dl:2.9s;display:block;height:100%">
+      <span class="hold bob f" style="--dl:${HERO_INTRO.balloonDelaySec}s;display:block;height:100%">
         <img src="${props.balloon}" alt="">
       </span>
     </button>
