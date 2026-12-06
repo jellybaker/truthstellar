@@ -28,7 +28,7 @@ export function mount(el: HTMLElement): void {
     el, canvas, ctx, instruction,
     fontFamily: getComputedStyle(el).getPropertyValue('--font-typewriter').trim() || '"Courier Prime", "Courier New", monospace',
     observer: new ResizeObserver(() => resize(state)),
-    assets: { stella: null, milena: null, andrej: null, building: null, cloud: null, star: null },
+    assets: { stella: null, milena: null, andrej: null, building: null, plane: null, cloud: null, star: null },
     listeners: [], frames: 0, raf: 0, screen: 'loading', width: 960, height: 540, dpr: 1,
     lastTime: 0, accumulator: 0, selected: 0, character: 'stella', playerY: 0, playerVY: 0,
     obstacles: [], spawnIn: 1.15, score: 0, best: readBest(), speed: 1, worldTime: 0,
@@ -132,7 +132,7 @@ export function unmount(): void {
   for (const remove of state.listeners.splice(0)) remove();
   state.canvas.remove(); state.instruction.remove();
   state.obstacles.length = 0; state.threads.length = 0;
-  state.assets = { stella: null, milena: null, andrej: null, building: null, cloud: null, star: null };
+  state.assets = { stella: null, milena: null, andrej: null, building: null, plane: null, cloud: null, star: null };
 }
 
 function resize(s: RunnerState): void {

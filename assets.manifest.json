@@ -177,6 +177,15 @@
       { "id": "comic-09", "path": "comics/comic-09.webp", "world": "light", "status": "READY", "bytes": 231848, "dimensions": { "width": 838, "height": 1190 } },
       { "id": "comic-10", "path": "comics/comic-10.webp", "world": "light", "status": "READY", "bytes": 275748, "dimensions": { "width": 838, "height": 1190 } }
     ],
+    "games": {
+      "runner": [
+        { "id": "stella-pixel", "path": "games/runner/stella-pixel.webp", "status": "READY", "bytes": 48340, "dimensions": { "width": 2893, "height": 2045 } },
+        { "id": "milena-pixel", "path": "games/runner/milena-pixel.webp", "status": "READY", "bytes": 291192, "dimensions": { "width": 2893, "height": 2045 } },
+        { "id": "andrej-pixel", "path": "games/runner/andrej-pixel.webp", "status": "READY", "bytes": 30588, "dimensions": { "width": 2893, "height": 2045 } },
+        { "id": "pixel-buildings", "path": "games/runner/pixel-buildings.webp", "status": "READY", "bytes": 141016, "dimensions": { "width": 1376, "height": 768 } },
+        { "id": "plane-pixel", "path": "games/runner/plane-pixel.webp", "status": "READY", "bytes": 14248, "dimensions": { "width": 2893, "height": 2045 } }
+      ]
+    },
     "narrative": [
       {
         "id": "letter",

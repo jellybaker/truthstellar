@@ -6,6 +6,12 @@ const CREAM = '#f6f3ec';
 const RED = '#c1272d';
 const characters: CharacterId[] = ['stella', 'milena', 'andrej'];
 const characterNames = ['Stella', 'Milena', 'Andrej'];
+const characterCrops: Record<CharacterId, [number, number, number, number]> = {
+  stella: [979, 373, 888, 1269],
+  milena: [905, 241, 994, 1478],
+  andrej: [844, 225, 850, 1432],
+};
+const planeCrop: [number, number, number, number] = [574, 296, 1333, 624];
 
 export function startSelection(s: RunnerState): void { s.screen = 'select'; }
 
@@ -42,8 +48,10 @@ export function step(s: RunnerState, dt: number): void {
 
   s.spawnIn -= dt;
   if (s.spawnIn <= 0) {
-    const h = 58 + Math.random() * 48;
-    s.obstacles.push({ x: W + 20, width: 56 + Math.random() * 18, height: h, rotation: (Math.random() - 0.5) * 0.055, passed: false });
+    const type = Math.random() < 0.32 ? 'plane' : 'building';
+    const width = type === 'plane' ? 76 + Math.random() * 22 : 56 + Math.random() * 18;
+    const height = type === 'plane' ? width * 624 / 1333 : 58 + Math.random() * 48;
+    s.obstacles.push({ type, x: W + 20, width, height, rotation: (Math.random() - 0.5) * 0.055, passed: false });
     s.spawnIn = 1.72 / s.speed + Math.random() * 0.28;
   }
 
@@ -171,17 +179,38 @@ function drawObstacles(s: RunnerState): void {
   const c = s.ctx;
   for (const o of s.obstacles) {
     c.save(); c.translate(o.x + o.width / 2, 432); c.rotate(o.rotation);
-    c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(-o.width / 2 + 8, -o.height + 9, o.width, o.height);
-    if (s.assets.building) {
-      // Use one facade from the shared building strip as a repeatable paper obstacle.
-      c.drawImage(s.assets.building, 0, 0, 220, 768, -o.width / 2, -o.height, o.width, o.height);
-      c.fillStyle = 'rgba(246,243,236,.3)'; c.fillRect(-o.width / 2, -o.height, o.width, o.height);
+    if (o.type === 'plane') {
+      c.save(); c.translate(4, 5); drawPaperPlaneShape(c, o.width, o.height, 'rgba(0,0,0,.4)'); c.restore();
+      if (s.assets.plane) {
+        c.drawImage(s.assets.plane, ...planeCrop, -o.width / 2, -o.height, o.width, o.height);
+      } else {
+        drawPaperPlaneShape(c, o.width, o.height, CREAM);
+      }
     } else {
-      c.fillStyle = CREAM; c.fillRect(-o.width / 2, -o.height, o.width, o.height);
-      c.fillStyle = '#c9c3d8'; c.fillRect(-o.width / 2 + 12, -o.height + 18, o.width - 24, 8);
+      c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(-o.width / 2 + 8, -o.height + 9, o.width, o.height);
+      if (s.assets.building) {
+      // Use one facade from the shared building strip as a repeatable paper obstacle.
+        c.drawImage(s.assets.building, 0, 0, 220, 768, -o.width / 2, -o.height, o.width, o.height);
+        c.fillStyle = 'rgba(246,243,236,.3)'; c.fillRect(-o.width / 2, -o.height, o.width, o.height);
+      } else {
+        c.fillStyle = CREAM; c.fillRect(-o.width / 2, -o.height, o.width, o.height);
+        c.fillStyle = '#c9c3d8'; c.fillRect(-o.width / 2 + 12, -o.height + 18, o.width - 24, 8);
+      }
     }
     c.restore();
   }
+}
+
+function drawPaperPlaneShape(c: CanvasRenderingContext2D, width: number, height: number, color: string): void {
+  c.fillStyle = color;
+  c.beginPath();
+  c.moveTo(-width / 2, -height * 0.55);
+  c.lineTo(width / 2, -height);
+  c.lineTo(width * 0.2, 0);
+  c.lineTo(width * 0.04, -height * 0.36);
+  c.lineTo(-width / 2, -height * 0.55);
+  c.closePath();
+  c.fill();
 }
 
 function drawHandsAndThreads(s: RunnerState): void {
@@ -216,8 +245,11 @@ function cShadow(c: CanvasRenderingContext2D): void {
 function drawCharacterImage(s: RunnerState, id: CharacterId, x: number, y: number, width: number, height: number): void {
   const img = s.assets[id];
   if (img) {
-    const crop = id === 'stella' ? [1002, 388, 888, 1269] : id === 'milena' ? [950, 284, 994, 1478] : [1021, 306, 850, 1432];
-    s.ctx.drawImage(img, crop[0], crop[1], crop[2], crop[3], x - width / 2, y - height / 2, width, height);
+    const crop = characterCrops[id];
+    const scale = Math.min(width / crop[2], height / crop[3]);
+    const drawWidth = crop[2] * scale;
+    const drawHeight = crop[3] * scale;
+    s.ctx.drawImage(img, ...crop, x - drawWidth / 2, y - drawHeight / 2, drawWidth, drawHeight);
   } else {
     s.ctx.fillStyle = CREAM; s.ctx.fillRect(x - width * .28, y - height / 2, width * .56, height);
     s.ctx.fillStyle = '#e8c6dc'; s.ctx.fillRect(x - width * .4, y - height / 2 - 8, width * .8, 35);

@@ -7,6 +7,7 @@ export const assetPaths = {
   milena: `${base}assets/games/runner/milena-pixel.webp`,
   andrej: `${base}assets/games/runner/andrej-pixel.webp`,
   building: `${base}assets/games/runner/pixel-buildings.webp`,
+  plane: `${base}assets/games/runner/plane-pixel.webp`,
   cloud: `${base}assets/fx/paper-cloud-1.webp`,
   star: `${base}assets/brand/title-star.webp`,
 } as const;
@@ -14,7 +15,7 @@ export const assetPaths = {
 export function preloadAssets(done: (assets: RunnerAssets) => void): () => void {
   const assets: RunnerAssets = {
     stella: null, milena: null, andrej: null,
-    building: null, cloud: null, star: null,
+    building: null, plane: null, cloud: null, star: null,
   };
   const keys = Object.keys(assetPaths) as Array<keyof typeof assetPaths>;
   const cleanups: Array<() => void> = [];

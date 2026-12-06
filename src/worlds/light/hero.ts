@@ -77,8 +77,8 @@ export function mountLightActors(
       </div>
     </div>
     <div class="px ch lt" id="stella" data-d="14">
-      <div class="hold bob" style="--dl:2.5s;height:100%">
-        <img src="${characters.stellaLight}" alt="Stella">
+      <div class="hold bob" style="--dl:.15s;height:100%">
+        <img src="${characters.stellaLight}" alt="Stella" loading="eager" fetchpriority="high" decoding="async">
       </div>
     </div>
     <button

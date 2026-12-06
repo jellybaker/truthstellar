@@ -95,6 +95,29 @@ html[data-world='dark'] #andrej-dark img {
   color: var(--fg-primary);
 }
 
+.dark-continue {
+  display: block;
+  width: max-content;
+  margin: clamp(28px, 5vw, 56px) auto 0;
+  padding: 11px 24px;
+  border: 1px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  font: 700 0.82rem var(--font-typewriter);
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.dark-continue:hover {
+  background: #262626;
+}
+
+.dark-continue:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
 .letter-paper {
   width: 100%;
   background-color: #ffffff;

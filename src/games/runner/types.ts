@@ -7,11 +7,13 @@ export interface RunnerAssets {
   milena: HTMLImageElement | null;
   andrej: HTMLImageElement | null;
   building: HTMLImageElement | null;
+  plane: HTMLImageElement | null;
   cloud: HTMLImageElement | null;
   star: HTMLImageElement | null;
 }
 
 export interface Obstacle {
+  type: 'building' | 'plane';
   x: number;
   width: number;
   height: number;

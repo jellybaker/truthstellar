@@ -69,7 +69,13 @@ empty, ask the owner. Do not write alt text from guesses about the story.
 | fonts/(typewriter).woff2 | Letter typeface, self-hosted | M5 | MISSING, owner will add. Do not load from Google Fonts |
 
 ## Games
-Not yet created. Art and code come later. See PLAN.md, M3.
+| File | Purpose | Milestone | Status |
+|---|---|---|---|
+| games/runner/stella-pixel.webp | Stella sprite in the Endless Runner | Runner | READY (2893×2045) |
+| games/runner/milena-pixel.webp | Milena sprite in the Endless Runner | Runner | READY (2893×2045) |
+| games/runner/andrej-pixel.webp | Andrej sprite in the Endless Runner | Runner | READY (2893×2045) |
+| games/runner/pixel-buildings.webp | Building obstacle source for the Endless Runner | Runner | READY (1376×768) |
+| games/runner/plane-pixel.webp | Paper-plane obstacle for the Endless Runner | Runner | READY (2893×2045) |
 
 ## Audio
 None for now. No sound anywhere until the owner adds files.
