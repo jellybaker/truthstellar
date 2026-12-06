@@ -32,7 +32,7 @@ function buildGameCardsHtml(): string {
     (slot) => `
       <article class="card" data-game-card="${slot.id}">
         <img class="ico" src="${slot.icon}" alt="">
-        <div>
+        <div class="game-card-title">
           <h3>${slot.title}</h3>
         </div>
         <div

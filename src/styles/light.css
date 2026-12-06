@@ -466,7 +466,15 @@
   }
 
   .card[data-game-card='endless-runner'] h3 {
-    padding-right: 100px;
+    padding-right: var(--stella-title-space-mobile);
+  }
+
+  .card[data-game-card='endless-runner'] .ico {
+    width: var(--stella-size-mobile);
+  }
+
+  .card[data-game-card='endless-runner'] .game-card-title {
+    min-height: var(--stella-title-row-height-mobile);
   }
 }
 
@@ -542,7 +550,7 @@
 .card[data-game-card='endless-runner'] .ico {
   right: 0;
   top: var(--stella-offset-y);
-  width: var(--stella-width);
+  width: var(--stella-size);
   z-index: 6;
   opacity: 1;
   transform: translateX(var(--stella-offset-x)) rotate(var(--stella-rotation));
@@ -551,7 +559,11 @@
 }
 
 .card[data-game-card='endless-runner'] h3 {
-  padding-right: 120px;
+  padding-right: var(--stella-title-space);
+}
+
+.card[data-game-card='endless-runner'] .game-card-title {
+  min-height: var(--stella-title-row-height);
 }
 
 .site-footer .dev-page-link {

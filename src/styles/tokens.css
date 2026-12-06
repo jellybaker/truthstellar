@@ -24,9 +24,14 @@
   --window-dot-border: #1a1528;
   --window-tilt-left: 0deg;
   --window-tilt-right: 0deg;
-  --stella-offset-x: 45%;
-  --stella-offset-y: -10px;
-  --stella-width: 160px;
+  --stella-offset-x: 20%;
+  --stella-offset-y: 0px;
+  --stella-size: 88px;
+  --stella-size-mobile: 62px;
+  --stella-title-space: 100px;
+  --stella-title-space-mobile: 74px;
+  --stella-title-row-height: 165px;
+  --stella-title-row-height-mobile: 118px;
   --stella-rotation: 6deg;
   --stella-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
   --tape-color: rgba(202, 168, 111, 0.72);
@@ -75,9 +80,8 @@ html[data-world='dark'] {
   :root {
     --window-tilt-left: 0deg;
     --window-tilt-right: 0deg;
-    --stella-offset-x: 15%;
-    --stella-offset-y: -6px;
-    --stella-width: 112px;
+    --stella-offset-x: 20%;
+    --stella-offset-y: 0px;
   }
 }
 
