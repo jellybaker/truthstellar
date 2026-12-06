@@ -9,7 +9,6 @@ export interface LightHubHandle {
 interface GameSlotSpec {
   readonly id: string;
   readonly title: string;
-  readonly description: string;
   readonly icon: string;
   readonly load: () => Promise<MiniGameModule>;
 }
@@ -18,7 +17,6 @@ const GAME_SLOTS: readonly GameSlotSpec[] = [
   {
     id: 'endless-runner',
     title: 'Endless Runner',
-    description: 'Stella races across the rooftops, leaping over buildings and trees.',
     icon: CONFIG.assets.characters.stellaLight,
     load: () => import('../../games/runner/index.ts'),
   },
@@ -36,7 +34,6 @@ function buildGameCardsHtml(): string {
         <img class="ico" src="${slot.icon}" alt="">
         <div>
           <h3>${slot.title}</h3>
-          <p>${slot.description}</p>
         </div>
         <div
           class="game-slot"
@@ -58,17 +55,13 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
     <div class="sec light-only" id="story">
       <p class="eyebrow">Story pages</p>
       <h2>Comics</h2>
-      <p class="lede">
-        A star hears the children wishing for the war to end, and spends her one wish turning time back. Read it page by page.
-      </p>
       <div class="book">
         <button class="cover" id="openComic" type="button" data-testid="open-comic-cover" aria-label="Open the comic">
           <img class="comic-preview" src="${comicPath(1)}" alt="TruthStellar comic, page 1" width="838" height="1190" loading="lazy" decoding="async">
         </button>
         <div>
-          <p class="eyebrow">Chapter one</p>
-          <p class="lede" style="margin-bottom:22px">
-            Ten pages of paper, pencil and crayon. Turn them with the arrow keys or the buttons.
+          <p class="lede comic-instructions">
+            Turn them with the arrow keys and buttons.
           </p>
           <button class="btn" id="openComic2" type="button" data-testid="open-comic-btn">Read the comic</button>
         </div>
