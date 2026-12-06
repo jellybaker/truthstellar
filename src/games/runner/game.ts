@@ -23,7 +23,7 @@ export function confirmSelection(s: RunnerState): void {
 
 export function jump(s: RunnerState): void {
   if (s.screen !== 'playing' || s.playerY < -1) return;
-  s.playerVY = -590;
+  s.playerVY = -720;
 }
 
 export function step(s: RunnerState, dt: number): void {
@@ -31,14 +31,14 @@ export function step(s: RunnerState, dt: number): void {
   if (s.screen !== 'playing') return;
 
   s.speed = Math.min(1.6, 1 + Math.floor(s.score / 12) * 0.1);
-  s.playerVY += 1500 * dt;
+  s.playerVY += 1450 * dt;
   s.playerY += s.playerVY * dt;
   if (s.playerY > 0) { s.playerY = 0; s.playerVY = 0; }
 
   s.spawnIn -= dt;
   if (s.spawnIn <= 0) {
-    const h = 88 + Math.random() * 70;
-    s.obstacles.push({ x: W + 20, width: 86 + Math.random() * 18, height: h, rotation: (Math.random() - 0.5) * 0.055, passed: false });
+    const h = 58 + Math.random() * 48;
+    s.obstacles.push({ x: W + 20, width: 56 + Math.random() * 18, height: h, rotation: (Math.random() - 0.5) * 0.055, passed: false });
     s.spawnIn = 1.72 / s.speed + Math.random() * 0.28;
   }
 
