@@ -1,10 +1,10 @@
-import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/hero.css';
 import './styles/darkHero.css';
 import './styles/darkNarrative.css';
 import './styles/hub.css';
+import { registerFonts } from './styles/fonts.ts';
 import {
   mountDarkHero,
   preloadDarkHeroAssets,
@@ -102,5 +102,6 @@ function mountApp(root: HTMLElement): void {
 
 const appRoot = document.getElementById('app');
 if (appRoot) {
+  registerFonts();
   mountApp(appRoot);
 }
