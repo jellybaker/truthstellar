@@ -93,6 +93,14 @@
     ],
     "fx": [
       {
+        "id": "cloud-foreground",
+        "path": "fx/cloud-foreground.webp",
+        "world": "light",
+        "status": "READY",
+        "bytes": 12984,
+        "dimensions": { "width": 1207, "height": 835 }
+      },
+      {
         "id": "paper-cloud-1",
         "path": "fx/paper-cloud-1.webp",
         "world": "both",

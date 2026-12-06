@@ -239,6 +239,11 @@
   left: 0;
   top: 25%;
   width: 100%;
+  z-index: 10;
+}
+
+.ch {
+  z-index: 12;
 }
 
 .ch {
@@ -282,6 +287,7 @@
   border: 0;
   padding: 0;
   transform-origin: 50% 100%;
+  z-index: 20;
 }
 
 #balloon img {
@@ -363,7 +369,10 @@
   grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
   gap: clamp(20px, 4vw, 48px);
   align-items: center;
-  background: #ffffff;
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.012) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 6px);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: clamp(16px, 3vw, 28px);
@@ -450,7 +459,10 @@
 
 .card {
   position: relative;
-  background: #ffffff;
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.012) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 6px);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 26px;

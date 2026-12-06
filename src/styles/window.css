@@ -21,8 +21,8 @@
   width: 100%;
   background: var(--window-bg);
   color: var(--window-fg);
-  border: 2px solid var(--window-border);
-  border-radius: 14px;
+  border: 1px solid var(--window-border);
+  border-radius: 3px;
   box-shadow: var(--window-shadow);
   overflow: hidden;
   opacity: var(--window-opacity);
@@ -45,43 +45,22 @@
   --window-opacity: 1;
 }
 
-.ts-window__titlebar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 18px;
-  border-bottom: 1.5px solid var(--window-divider);
-}
-
-.ts-window__dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-}
-
-.ts-window__dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 1.5px solid var(--window-dot-border);
-  background: transparent;
-}
-
-.ts-window__dot--first {
-  background: var(--window-dot-accent);
-  border-color: var(--window-dot-border);
-}
-
-.ts-window__title {
-  font: 700 0.78rem / 1 var(--font-typewriter);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--window-fg);
+.ts-window::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.08), transparent 55%),
+    radial-gradient(ellipse at 82% 88%, rgba(0, 0, 0, 0.025), transparent 52%);
 }
 
 .ts-window__body {
+  position: relative;
+  z-index: 1;
   padding: clamp(24px, 4vw, 44px);
 }
 

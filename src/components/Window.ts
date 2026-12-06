@@ -13,12 +13,9 @@ export interface WindowProps {
   readonly ariaLabel?: string;
 }
 
-/**
- * Renders a retro OS-style Window panel with world-specific styling via tokens.css.
- */
+/** Renders a paper-like panel with world-specific styling via tokens.css. */
 export function buildWindowHtml({
   world,
-  title,
   tilt = 'none',
   contentHtml,
   id,
@@ -35,14 +32,6 @@ export function buildWindowHtml({
       data-window
       data-world="${world}"${idAttr}${testIdAttr}${ariaAttr}
     >
-      <div class="ts-window__titlebar">
-        <div class="ts-window__dots" aria-hidden="true">
-          <span class="ts-window__dot ts-window__dot--first"></span>
-          <span class="ts-window__dot"></span>
-          <span class="ts-window__dot"></span>
-        </div>
-        <span class="ts-window__title">${title}</span>
-      </div>
       <div class="ts-window__body">
         ${contentHtml}
       </div>

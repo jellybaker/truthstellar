@@ -41,6 +41,7 @@ export interface SiteConfig {
       readonly paperCloud1: string;
       readonly paperCloud2: string;
       readonly paperCloud3: string;
+      readonly cloudForeground: string;
       readonly fogs: readonly [string, string, string, string, string];
     };
     readonly narrative: {
@@ -93,6 +94,7 @@ export const CONFIG: SiteConfig = {
       paperCloud1: asset('fx/paper-cloud-1.webp'),
       paperCloud2: asset('fx/paper-cloud-2.webp'),
       paperCloud3: asset('fx/paper-cloud-3.webp'),
+      cloudForeground: asset('fx/cloud-foreground.webp'),
       fogs: [
         asset('fx/fog-1.webp'),
         asset('fx/fog-2.webp'),

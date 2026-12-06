@@ -39,6 +39,7 @@ export function buildSharedHeroShellHtml(): string {
           </div>
         </div>
 
+        <div data-dark-rain></div>
         <div data-world-actors></div>
 
         <div class="px" id="title" data-d="22">
@@ -49,7 +50,6 @@ export function buildSharedHeroShellHtml(): string {
         </div>
       </div>
 
-      <div data-dark-rain></div>
       <div class="cue" aria-hidden="true">scroll</div>
     </header>
   `;
