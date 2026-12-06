@@ -21,12 +21,11 @@
     0 4px 14px rgba(26, 21, 40, 0.14);
   --window-dot-accent: #c1272d;
   --window-dot-border: #1a1528;
-  --window-tilt-left: -0.6deg;
-  --window-tilt-right: 0.5deg;
+  --window-tilt-left: 0deg;
+  --window-tilt-right: 0deg;
 
-  /* Set to url('/assets/cursor/<file>') <hotx> <hoty>, auto when cursor asset exists */
-  --cursor-default: auto;
-  --cursor-pointer: pointer;
+  --cursor-default: url('/assets/cursor/cursor.webp') 0 0, auto;
+  --cursor-pointer: url('/assets/cursor/cursor.webp') 0 0, pointer;
 
   --motion-duration: 280ms;
   --motion-ease: ease-out;
@@ -48,14 +47,14 @@ html[data-world='dark'] {
   --window-dot-accent: transparent;
   --window-dot-border: #ffffff;
 
-  --cursor-default: auto;
-  --cursor-pointer: pointer;
+  --cursor-default: url('/assets/cursor/cursor-dark.png') 0 0, auto;
+  --cursor-pointer: url('/assets/cursor/cursor-dark.png') 0 0, pointer;
 }
 
 @media (max-width: 640px) {
   :root {
-    --window-tilt-left: -0.35deg;
-    --window-tilt-right: 0.35deg;
+    --window-tilt-left: 0deg;
+    --window-tilt-right: 0deg;
   }
 }
 
