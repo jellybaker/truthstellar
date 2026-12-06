@@ -94,7 +94,6 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
 
     <div id="viewer" role="dialog" aria-modal="true" aria-label="Comic reader" data-testid="comic-reader">
       <div class="vbox">
-        <button class="btn vclose" id="vclose" type="button" data-testid="comic-reader-close">Close</button>
         <div class="vpage" id="vpage"></div>
         <div class="vctl">
           <button class="btn" id="vprev" type="button" data-testid="comic-reader-prev">Previous</button>
@@ -115,7 +114,6 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
   const vprev = container.querySelector<HTMLButtonElement>('#vprev');
   const vnext = container.querySelector<HTMLButtonElement>('#vnext');
   const vlbl = container.querySelector<HTMLElement>('#vlbl');
-  const vclose = container.querySelector<HTMLButtonElement>('#vclose');
   const openBtn1 = container.querySelector<HTMLButtonElement>('#openComic');
   const openBtn2 = container.querySelector<HTMLButtonElement>('#openComic2');
 
@@ -199,7 +197,6 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
 
   openBtn1?.addEventListener('click', openViewer);
   openBtn2?.addEventListener('click', openViewer);
-  vclose?.addEventListener('click', closeViewer);
   vprev?.addEventListener('click', onPrevClick);
   vnext?.addEventListener('click', onNextClick);
   viewer?.addEventListener('click', onViewerClick);
@@ -275,7 +272,6 @@ export function mountLightHub(container: HTMLElement): LightHubHandle {
       closeViewer();
       openBtn1?.removeEventListener('click', openViewer);
       openBtn2?.removeEventListener('click', openViewer);
-      vclose?.removeEventListener('click', closeViewer);
       vprev?.removeEventListener('click', onPrevClick);
       vnext?.removeEventListener('click', onNextClick);
       viewer?.removeEventListener('click', onViewerClick);

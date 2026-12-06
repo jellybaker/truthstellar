@@ -670,20 +670,6 @@ html[data-world='dark'] .site-footer .dev-page-link {
   pointer-events: none;
 }
 
-.vclose {
-  position: absolute;
-  top: -6px;
-  right: 0;
-  color: #ffffff;
-  border-color: #ffffff;
-  background: transparent;
-}
-
-.vclose:hover {
-  background: #ffffff;
-  color: #1a1528;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hold {
     opacity: 1;
